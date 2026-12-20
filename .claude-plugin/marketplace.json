@@ -1,0 +1,13 @@
+{
+  "name": "vestigium",
+  "owner": { "name": "Extinxi" },
+  "description": "VESTIGIUM: long-term Obsidian memory and cost-saving model routing for Claude.",
+  "plugins": [
+    {
+      "name": "vestigium",
+      "source": "./plugin",
+      "description": "Lead-agent workflow with model routing, 12 specialist agents and 23 skills, backed by an Obsidian vault.",
+      "category": "productivity"
+    }
+  ]
+}

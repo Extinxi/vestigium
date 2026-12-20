@@ -1,0 +1,21 @@
+{
+  "about": "Registry of your VESTIGIUM vaults. Read by the Vestigium Universe plugin in every vault and by tools/vault_send.py. Paths are relative to this file's folder. Add a block per vault you create.",
+  "hub": "Vestigium",
+  "exchangeLog": "Vestigium/90_INBOX/Vault Exchange.md",
+  "vaults": [
+    {
+      "name": "Vestigium",
+      "folder": "Vestigium",
+      "role": "hub",
+      "home": "VESTIGIUM Home",
+      "inbox": "90_INBOX",
+      "events": "07_HISTORIA/AGENT_RUNS/universe-events.jsonl",
+      "color": [
+        255,
+        192,
+        112
+      ],
+      "holds": "Memory, research, plans, projects, AI agents, rules"
+    }
+  ]
+}

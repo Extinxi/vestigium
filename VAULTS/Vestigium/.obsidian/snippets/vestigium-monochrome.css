@@ -1,0 +1,56 @@
+/* VESTIGIUM — monochrome Obsidian interface */
+.theme-dark {
+  --background-primary: #050505;
+  --background-primary-alt: #090909;
+  --background-secondary: #0d0d0d;
+  --background-secondary-alt: #111111;
+  --background-modifier-border: #252525;
+  --text-normal: #ededed;
+  --text-muted: #929292;
+  --text-faint: #666666;
+  --interactive-accent: #eeeeee;
+  --interactive-accent-hover: #ffffff;
+  --text-on-accent: #050505;
+  --background-modifier-hover: rgba(255,255,255,0.055);
+}
+body {
+  --radius-m: 8px;
+  --radius-l: 12px;
+}
+.markdown-rendered h1,
+.markdown-rendered h2 {
+  letter-spacing: 0.035em;
+}
+.markdown-rendered blockquote {
+  border-left: 1px solid #777;
+  color: #c8c8c8;
+}
+.workspace-leaf-content[data-type="markdown"] .view-content {
+  scrollbar-color: #444 #080808;
+}
+/* Dashboard title styling */
+.vestigium-home h1 {
+  letter-spacing: 0.22em;
+  font-weight: 400;
+}
+
+/* Keep the main VESTIGIUM interface monochrome. Topic vaults can add their own styling. */
+.theme-dark {
+  --text-accent: #ededed;
+  --text-accent-hover: #ffffff;
+  --link-color: #dedede;
+  --link-color-hover: #ffffff;
+  --link-external-color: #c9c9c9;
+  --link-external-color-hover: #ffffff;
+  --interactive-accent: #eeeeee;
+  --interactive-accent-hover: #ffffff;
+  --text-on-accent: #080808;
+}
+.theme-dark .callout {
+  --callout-color: 210, 210, 210 !important;
+}
+.vestigium-home h2 {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9em;
+}

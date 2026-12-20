@@ -1,0 +1,25 @@
+filters:
+  and:
+    - 'file.inFolder("02_SCIENTIA")'
+    - 'file.ext == "md"'
+views:
+  - type: table
+    name: Research and sources
+    filters:
+      or:
+        - 'type == "research"'
+        - 'type == "source"'
+    order:
+      - file.name
+      - note.type
+      - note.status
+      - note.updated
+  - type: table
+    name: Active evidence
+    filters:
+      and:
+        - 'type == "source"'
+        - 'status == "active"'
+    order:
+      - file.name
+      - note.updated

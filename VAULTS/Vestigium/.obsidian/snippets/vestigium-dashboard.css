@@ -1,0 +1,6 @@
+/* VESTIGIUM dashboard cards */
+.vestigium-home .callout[data-callout="grid"] { background: transparent; border: 0; padding: 0; }
+.vestigium-home .callout[data-callout="grid"] > .callout-title { display: none; }
+.vestigium-home .callout[data-callout="grid"] > .callout-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.vestigium-home .callout[data-callout="grid"] .callout { margin: 0; border: 1px solid #333; background: #0b0b0b; border-radius: 12px; }
+.vestigium-home h1 { letter-spacing: .18em; font-weight: 400; }

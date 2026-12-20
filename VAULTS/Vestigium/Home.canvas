@@ -1,0 +1,168 @@
+{
+ "nodes": [
+  {
+   "id": "nucleus",
+   "type": "text",
+   "text": "# NUCLEUS\nCentral intelligence\n\n[[00_NUCLEUS/NUCLEUS]]",
+   "x": -120,
+   "y": -40,
+   "width": 300,
+   "height": 180,
+   "color": "1"
+  },
+  {
+   "id": "memoria",
+   "type": "text",
+   "text": "# MEMORIA\nMemory & context\n\n[[01_MEMORIA/MEMORIA]]",
+   "x": -620,
+   "y": -360,
+   "width": 300,
+   "height": 180,
+   "color": "2"
+  },
+  {
+   "id": "scientia",
+   "type": "text",
+   "text": "# SCIENTIA\nResearch & knowledge\n\n[[02_SCIENTIA/SCIENTIA]]",
+   "x": 260,
+   "y": -360,
+   "width": 300,
+   "height": 180,
+   "color": "3"
+  },
+  {
+   "id": "ludus",
+   "type": "text",
+   "text": "# LUDUS\nGames & creation\n\n[[03_LUDUS/LUDUS]]",
+   "x": -720,
+   "y": 300,
+   "width": 300,
+   "height": 180,
+   "color": "4"
+  },
+  {
+   "id": "opera",
+   "type": "text",
+   "text": "# OPERA\nProjects & execution\n\n[[04_OPERA/OPERA]]",
+   "x": 360,
+   "y": 300,
+   "width": 300,
+   "height": 180,
+   "color": "5"
+  },
+  {
+   "id": "ars",
+   "type": "text",
+   "text": "# ARS\nSkills & methods\n\n[[05_ARS/ARS]]",
+   "x": -180,
+   "y": 560,
+   "width": 260,
+   "height": 150,
+   "color": "6"
+  },
+  {
+   "id": "tutela",
+   "type": "text",
+   "text": "# TUTELA\nSafety & permissions\n\n[[06_TUTELA/TUTELA]]",
+   "x": -1020,
+   "y": -30,
+   "width": 260,
+   "height": 150,
+   "color": "1"
+  },
+  {
+   "id": "historia",
+   "type": "text",
+   "text": "# HISTORIA\nEvents & decisions\n\n[[07_HISTORIA/HISTORIA]]",
+   "x": 660,
+   "y": -30,
+   "width": 260,
+   "height": 150,
+   "color": "2"
+  },
+  {
+   "id": "vigilia",
+   "type": "text",
+   "text": "# VIGILIA\nMonitoring\n\n[[08_VIGILIA/VIGILIA]]",
+   "x": -180,
+   "y": 820,
+   "width": 260,
+   "height": 150,
+   "color": "3"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "memoria",
+   "toNode": "nucleus",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "context",
+   "color": "4"
+  },
+  {
+   "id": "e2",
+   "fromNode": "scientia",
+   "toNode": "nucleus",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "research",
+   "color": "4"
+  },
+  {
+   "id": "e3",
+   "fromNode": "nucleus",
+   "toNode": "ludus",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "domain",
+   "color": "4"
+  },
+  {
+   "id": "e4",
+   "fromNode": "nucleus",
+   "toNode": "opera",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "execution",
+   "color": "4"
+  },
+  {
+   "id": "e6",
+   "fromNode": "nucleus",
+   "toNode": "ars",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "skills",
+   "color": "4"
+  },
+  {
+   "id": "e7",
+   "fromNode": "tutela",
+   "toNode": "nucleus",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "policy",
+   "color": "4"
+  },
+  {
+   "id": "e8",
+   "fromNode": "nucleus",
+   "toNode": "historia",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "events",
+   "color": "4"
+  },
+  {
+   "id": "e9",
+   "fromNode": "vigilia",
+   "toNode": "nucleus",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "monitor",
+   "color": "4"
+  }
+ ]
+}

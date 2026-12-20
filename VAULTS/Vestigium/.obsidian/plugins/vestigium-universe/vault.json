@@ -1,0 +1,36 @@
+{
+  "name": "Vestigium",
+  "title": "VESTIGIUM",
+  "tagline": "",
+  "color": [
+    255,
+    192,
+    112
+  ],
+  "radius": 420,
+  "icon": "vestigium-mark",
+  "eventsFile": "07_HISTORIA/AGENT_RUNS/universe-events.jsonl",
+  "inbox": "90_INBOX",
+  "registry": "../vaults.json",
+  "sections": [
+    [
+      "AI Agents",
+      "^10_AGENTES/"
+    ]
+  ],
+  "spaces": [
+    [
+      "Ludus",
+      "03_LUDUS"
+    ],
+    [
+      "Officina",
+      "05_ARS"
+    ],
+    [
+      "Scientia",
+      "02_SCIENTIA"
+    ]
+  ],
+  "hide": []
+}

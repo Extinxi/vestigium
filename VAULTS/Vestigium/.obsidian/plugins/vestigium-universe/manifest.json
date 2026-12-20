@@ -1,0 +1,9 @@
+{
+  "id": "vestigium-universe",
+  "name": "Vestigium Universe",
+  "version": "0.6.0",
+  "minAppVersion": "1.5.0",
+  "description": "3D logo view of this vault (galaxy and helix as alternatives), plus sending notes between the Vestigium vaults. Per-vault settings live in vault.json.",
+  "author": "VESTIGIUM",
+  "isDesktopOnly": true
+}

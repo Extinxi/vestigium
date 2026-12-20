@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+**/.obsidian/workspace*.json
+**/07_HISTORIA/AGENT_RUNS/*.jsonl
+_to_delete/
+.env

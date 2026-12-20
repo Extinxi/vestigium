@@ -1,0 +1,8 @@
+{
+  "accentColor": "#ffffff",
+  "enabledCssSnippets": [
+    "vestigium-monochrome",
+    "vestigium-dashboard"
+  ],
+  "showRibbon": true
+}

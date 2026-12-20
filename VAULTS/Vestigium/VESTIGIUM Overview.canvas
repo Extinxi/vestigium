@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "1",
+      "type": "file",
+      "file": "VESTIGIUM Home.md",
+      "x": 0,
+      "y": 0,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "2",
+      "type": "file",
+      "file": "04_OPERA/PROJECTS/PROJECTS.md",
+      "x": -420,
+      "y": 240,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "3",
+      "type": "file",
+      "file": "04_OPERA/TASKS/TASKS.md",
+      "x": 0,
+      "y": 240,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "4",
+      "type": "file",
+      "file": "01_MEMORIA/MEMORIA.md",
+      "x": 420,
+      "y": 240,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "5",
+      "type": "file",
+      "file": "02_SCIENTIA/SCIENTIA.md",
+      "x": 420,
+      "y": 480,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "6",
+      "type": "file",
+      "file": "06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md",
+      "x": 0,
+      "y": 480,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "7",
+      "type": "file",
+      "file": "00_NUCLEUS/VESTIGIUM Working Protocol.md",
+      "x": -420,
+      "y": 480,
+      "width": 330,
+      "height": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "1",
+      "toNode": "2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e1",
+      "fromNode": "1",
+      "toNode": "3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "fromNode": "1",
+      "toNode": "4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "fromNode": "4",
+      "toNode": "5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "fromNode": "3",
+      "toNode": "6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "fromNode": "2",
+      "toNode": "7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}
