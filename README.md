@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="VAULTS/Vestigium/11_SIGNUM/assets/vestigium_symbol.png" alt="VESTIGIUM mark" width="120">
+  <img src="docs/assets/vestigium-mark-gold.png" alt="VESTIGIUM mark" width="120">
 </p>
 
 <h1 align="center">VESTIGIUM</h1>
