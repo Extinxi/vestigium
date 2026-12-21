@@ -41,4 +41,4 @@ cssclasses: [vestigium-home, core-vestigium]
 
 [[VESTIGIUM Overview.canvas|Open the project map]] · [[Home.canvas|Open the universe map]]
 
-Run **Vestigium Universe: Open** from the command palette (or the ribbon icon) to explore the vault as a 3D galaxy. See [[UNIVERSE_NAVIGATION]].
+Run **Vestigium Universe: Open Vestigium** from the command palette (or the ribbon icon) to explore the vault as a 3D galaxy. See [[UNIVERSE_NAVIGATION]].

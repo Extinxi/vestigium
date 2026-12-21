@@ -37,7 +37,7 @@ You don't have to type slash commands. For every prompt, the AI reads it, decide
 On by default in every Claude Code session started from the repository root. It runs on Claude Code's own subagents and needs no API keys.
 
 - **Lead (the main session, Opus or Fable):** plans, splits work into tasks, decides, reviews and verifies. It hands routine work down instead of doing it itself.
-- **Haiku:** finding files, grepping, reading and summarising notes, vault upkeep, running tests and reporting pass/fail. Use the built-in `Explore` agent or `vestigium:source-scout` / `vestigium:vault-librarian`.
+- **Haiku:** finding files, grepping, reading and summarising notes, vault upkeep, running tests and reporting pass/fail. Use the built-in `Explore` agent with `model: "haiku"` (without it, `Explore` runs on the lead's model) or `vestigium:source-scout` / `vestigium:vault-librarian`.
 - **Sonnet:** bounded builds from a clear brief, research, normal code and quality review. Use `vestigium:implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`.
 - **Lead model (inherit):** planning, cross-model coordination, council and security review: `orchestration-planner`, `project-operator`, `cross-model-coordinator`, `council-reviewer`, `security-reviewer`.
 - Agent names above use the full plugin's prefix (`vestigium:`). With a skill pack installed instead, the prefix is the pack's name, for example `vestigium-routing:source-scout`.

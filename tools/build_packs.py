@@ -84,7 +84,7 @@ def pack_readme(pack: dict, skills: list[str], version: str) -> str:
         f"/plugin install {name}@vestigium",
         "```",
         "",
-        "Install either the full `vestigium` plugin or the packs you want, not both: the full plugin already holds every pack.",
+        "Install the full `vestigium` plugin or the packs you want, but not both. The full plugin already has everything in the packs.",
         "",
     ]
     if pack.get("needs_vault"):
@@ -107,7 +107,7 @@ def pack_readme(pack: dict, skills: list[str], version: str) -> str:
         lines.append(f"| `{name}:{agent}` | {desc} |")
     lines += [
         "",
-        "`nucleus` is the shared core in every pack: it holds the VESTIGIUM operating method and approval rules that the other skills refer to.",
+        "Every pack includes `nucleus`. It holds the VESTIGIUM operating method and approval rules that the other skills refer to.",
         "",
         f"Version {version}, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.",
         "",

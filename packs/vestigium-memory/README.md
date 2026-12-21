@@ -9,7 +9,7 @@ A skill pack from [VESTIGIUM](https://github.com/Extinxi/vestigium). Long-term O
 /plugin install vestigium-memory@vestigium
 ```
 
-Install either the full `vestigium` plugin or the packs you want, not both: the full plugin already holds every pack.
+Install the full `vestigium` plugin or the packs you want, but not both. The full plugin already has everything in the packs.
 
 This pack reads and writes an Obsidian vault. Use the VESTIGIUM vault template (`VAULTS/Vestigium` in the main repository) or point Claude at your own vault folder.
 
@@ -33,9 +33,9 @@ This pack reads and writes an Obsidian vault. Use the VESTIGIUM vault template (
 | `vestigium-memory:vault-librarian` | Specialist for searching, checking, classifying and proposing improvements to the VESTIGIUM Obsidian vault. Delegate read-only vault audits or memory retrieval when a separate context helps. |
 | `vestigium-memory:source-scout` | Locate the project files and notes needed for a focused VESTIGIUM task. |
 
-`nucleus` is the shared core in every pack: it holds the VESTIGIUM operating method and approval rules that the other skills refer to.
+Every pack includes `nucleus`. It holds the VESTIGIUM operating method and approval rules that the other skills refer to.
 
-Version 1.1.1, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
+Version 1.1.2, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
 
 ## License
 

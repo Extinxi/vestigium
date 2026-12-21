@@ -8,7 +8,7 @@ tags: [universe, navigation, obsidian]
 
 # Universe navigation
 
-The VESTIGIUM Universe plugin opens an animated 3D atlas inside Obsidian. Run **Vestigium Universe: Open** from the command palette or use the VESTIGIUM ribbon icon.
+The VESTIGIUM Universe plugin opens an animated 3D atlas inside Obsidian. Run **Vestigium Universe: Open Vestigium** from the command palette or use the VESTIGIUM ribbon icon.
 
 ## Explore
 
@@ -16,7 +16,7 @@ The VESTIGIUM Universe plugin opens an animated 3D atlas inside Obsidian. Run **
 - Select a star to inspect its file and connected notes. Double-click or choose Focus to travel to it.
 - Spiral names appear when you click their colored surface or center. File names appear when you select a star. The canvas uses plain colored text without label boxes.
 - Use the search field to find a file. Choose a region or a core space from the bottom navigation.
-- Switch between Orbit and Helix views with the view button. Motion, Links and Dust control the visual layers.
+- Switch between the Logo, Galaxy and Helix views with the view button. Logo is the default. Motion, Links and Dust control the visual layers.
 - Use Inspector to show or hide the information panel. Activity displays recorded messages when available.
 - Overview returns to the full atlas. With the canvas focused, Home resets the view and plus or minus zooms.
 

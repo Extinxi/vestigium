@@ -41,4 +41,4 @@ Goal: improve task outcomes without bloating prompts or adding unnecessary depen
 - Actions: follow the VESTIGIUM approval rules (see nucleus); get the user's yes for financial, publishing and backfire-prone changes.
 
 ## Learning loop
-When a task fails, record the failure pattern and a reusable prevention rule only if it is likely to recur. Do not store temporary noise or duplicate instructions. Use VESTIGIUM evaluation cases to test changes.
+When a task fails, record the failure pattern and a reusable prevention rule only if it is likely to recur. Do not store temporary noise or duplicate instructions. Test changes on a few representative tasks.

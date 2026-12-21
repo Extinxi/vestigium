@@ -79,7 +79,7 @@ def main():
     dest, k = inbox / src.name, 2
     while dest.exists():
         dest, k = inbox / f"{src.stem} ({k}){src.suffix}", k + 1
-    body = src.read_bytes().decode("utf-8")
+    body = src.read_bytes().decode("utf-8").replace("\r\n", "\n")
     meta = (f"from_vault: {source['name']}\nsent: {date.today().isoformat()}\n"
             f"source: \"{'moved from ' if a.move else ''}{link(source['name'], rel_src)}\"\n")
     body = "---\n" + meta + body[4:] if body.startswith("---\n") else "---\n" + meta + "---\n" + body

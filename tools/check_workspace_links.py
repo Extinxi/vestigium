@@ -150,3 +150,6 @@ if __name__ == "__main__":
         args.output.write_text(data + "\n", encoding="utf-8")
     print(f"Checked {result['links_checked']} links, {len(result['missing'])} missing targets, "
           f"{len(result['identical_notes'])} groups of identical notes")
+    for issue in result["missing"]:
+        print(f"  missing: {issue['file']} -> {issue['target']}")
+    raise SystemExit(1 if result["missing"] else 0)

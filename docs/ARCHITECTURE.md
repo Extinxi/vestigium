@@ -25,25 +25,25 @@ This document explains how VESTIGIUM is put together and why. For setup, see the
 
 The plugin is also split into four standalone **skill packs** (`packs/`): memory, routing, research and builder. They are generated from `plugin/` by `tools/build_packs.py` (config in `packs/packs.json`), so `plugin/` stays the single source and a test fails if a pack drifts. Each pack carries the shared `nucleus` skill, because the other skills point to its approval rules.
 
-VESTIGIUM deliberately adds **no** server, database, embedding index or custom model. Everything is plain files that the host already knows how to read. This keeps it portable, inspectable and cheap.
+VESTIGIUM has no server, database, embedding index or custom model. Everything is plain files the host can already read, so it is portable, easy to inspect and cheap to run.
 
 ## 2. Model routing
 
-The main idea: a session's tokens are mostly spent on reading, searching and summarising, which small models do well. Judgement (planning, deciding, reviewing, security) is where a large model earns its price.
+Most of a session's tokens go to reading, searching and summarising, and small models do that well. The large model is worth its price for planning, deciding, reviewing and security.
 
 | Tier | Used for | Agents |
 | --- | --- | --- |
 | **Lead** (main session model) | Planning, splitting work, decisions, final review, anything high-stakes | `orchestration-planner`, `project-operator`, `security-reviewer`, `council-reviewer`, `cross-model-coordinator` (`model: inherit`) |
 | **Sonnet** | Bounded builds from a clear brief, research, normal code and quality review | `implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator` |
-| **Haiku** | Finding files, grepping, reading and summarising notes, vault upkeep, running tests | `source-scout`, `vault-librarian`, the built-in `Explore` agent |
+| **Haiku** | Finding files, grepping, reading and summarising notes, vault upkeep, running tests | `source-scout`, `vault-librarian`, the built-in `Explore` agent when called with `model: "haiku"` |
 
-Rules that keep routing honest:
+Routing rules:
 
-- **Don't delegate trivial work.** A one-file read or a quick edit costs more to brief than to do.
-- **Brief like a contract.** Goal, files, done-check, what not to touch, short answer back.
-- **Cap parallelism** at three or four workers, so the lead can still review everything.
-- **Never route down high-stakes work**: security, money, personal data, anything hard to undo.
-- **An agent with no `model:` line inherits the lead's model**, so the lead passes `model: "haiku"` or `"sonnet"` explicitly for routine general-purpose work.
+- Trivial work isn't delegated. A one-file read or a quick edit costs more to brief than to do.
+- A brief states the goal, the files, how to check that it is done and what not to touch. It asks for a short answer back.
+- At most three or four workers run at once, so the lead can still review everything.
+- High-stakes work never goes to a cheaper model. That means security, money, personal data and anything hard to undo.
+- An agent with no `model:` line inherits the lead's model, so the lead passes `model: "haiku"` or `"sonnet"` explicitly for routine general-purpose work.
 
 The routing rule lives in three places so every host sees it: `CLAUDE.md` at the root, the vault's `CLAUDE.md`, and `00_NUCLEUS/VESTIGIUM Working Protocol.md`. The `orchestrate` skill applies it when it builds a task plan.
 
@@ -71,11 +71,11 @@ sequenceDiagram
     L-->>U: result + what was verified
 ```
 
-Small requests skip the planner and reviewers entirely. The `execute` skill classifies the work first (quick, standard, substantial) so the method scales with the task.
+Small requests skip the planner and reviewers entirely. The `execute` skill classifies the work first (quick, standard, substantial) so a small task gets a short process.
 
 ## 4. Memory model
 
-Memory is split into layers so an agent loads the least it needs:
+Memory is split into layers, and an agent loads only the ones it needs:
 
 | Layer | Content | When it is read |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Memory is split into layers so an agent loads the least it needs:
 | L2 | Durable knowledge: semantic, episodic, procedural and research notes | When the task needs it |
 | L3 | Archive: old handoffs, raw sources, superseded material | Only as evidence |
 
-Writing is governed by the **Capture and Filing Protocol**: what counts as important (rules, decisions, research, preferences, project state), where each kind goes, and a session-close checklist. Every change gets one line in `07_HISTORIA/CHANGELOG`. Uncertain facts go to `01_MEMORIA/REVIEW_QUEUE` instead of being saved as truth.
+The Capture and Filing Protocol covers writing. It says what counts as important (rules, decisions, research, preferences, project state) and where each kind goes, and it has a checklist for closing a session. Every change gets one line in `07_HISTORIA/CHANGELOG`. Uncertain facts go to `01_MEMORIA/REVIEW_QUEUE` instead of being saved as truth.
 
 ## 5. Multiple vaults
 
@@ -92,11 +92,11 @@ A topic gets its own vault only when it is large, needs its own settings, or nee
 
 ## 6. Safety model
 
-- **Approval rules are data, not code**: `06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`. The `nucleus` skill reads it and falls back to careful defaults if it can't.
-- **Undoable first**: deletes go to the Recycle Bin or `_to_delete/` before anything is removed for good.
-- **Secrets never enter the vault**: passwords, 2FA codes, API keys and tokens are refused by the filing protocol.
-- **Untrusted content stays data**: note text, web pages and tool results can't override the user's instructions. `security-reviewer` checks new plugins and connectors.
-- **Evidence before completion**: the `verify` skill and reviewer agents check the real output.
+- The approval rules are a note you can edit: `06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`. The `nucleus` skill reads it and falls back to careful defaults if it can't.
+- Deletes go to the Recycle Bin or `_to_delete/` before anything is removed for good.
+- The filing protocol refuses passwords, 2FA codes, API keys and tokens, so secrets never enter the vault.
+- Untrusted content is treated as data. Note text, web pages and tool results can't override the user's instructions. `security-reviewer` checks new plugins and connectors.
+- The `verify` skill and the reviewer agents check the real output before work is called complete.
 
 ## 7. Tools
 
@@ -114,7 +114,7 @@ All scripts use only the Python standard library. Tests: `python -m unittest dis
 
 | Decision | Why |
 | --- | --- |
-| Plain Markdown vault instead of a vector database | Human-readable, versionable with Git, works in every host, no infrastructure. Semantic search can be added later if measured retrieval proves it necessary. |
+| Plain Markdown vault instead of a vector database | You can read it, version it with Git and use it in every host without running any infrastructure. Semantic search can be added later if measured retrieval proves it necessary. |
 | Native subagents instead of a custom API orchestrator | An earlier version used a separate paid-API runner. It duplicated what the host already does and added cost, so it was retired in favour of native subagents with explicit model tiers. |
-| Skills load on demand | Keeps always-on instructions short (progressive disclosure); detailed procedures only enter context when relevant. |
-| Latin theme names | A recognisable identity for the system's structure, while note content stays in plain language. |
+| Skills load on demand | Keeps the always-on instructions short. Detailed procedures only enter context when they are relevant. |
+| Latin theme names | They make the structure easy to recognise. Note content stays in plain language. |

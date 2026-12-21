@@ -10,7 +10,7 @@ tags: [vestigium, start-here]
 
 **MEMORY. KNOWLEDGE. ACTION.**
 
-This vault is the long-term, human-readable memory for your AI work. Claude (and optionally ChatGPT or Codex) can read it, work from it and file results back into it. Notes are the source of truth, not chat history.
+This vault is the long-term memory for your AI work, kept as notes you can read yourself. Claude (and ChatGPT or Codex, if you use them) can read it, work from it and save results in it. When a note and an old chat disagree, trust the note.
 
 ## First steps
 
@@ -19,9 +19,9 @@ This vault is the long-term, human-readable memory for your AI work. Claude (and
 3. Add your first project note in `04_OPERA/PROJECTS/` from [[PROJECT_TEMPLATE]].
 4. Drop loose ideas into [[INBOX]] and let your AI sort them later.
 
-## Important distinction
+## What to expect
 
-The vault can grow beyond any one conversation, but each AI's context window is finite. Agents retrieve only the notes a task needs. Saving a note here does not connect it to every AI automatically: each host (Claude Code, Claude Desktop, ChatGPT) needs its own folder access or connector.
+The vault can grow as large as you like, but each AI's context window is finite, so agents read only the notes a task needs. Saving a note here does not connect it to every AI automatically. Each host (Claude Code, Claude Desktop, ChatGPT) needs its own folder access or connector.
 
 ## Navigation
 

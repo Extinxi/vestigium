@@ -722,7 +722,7 @@ module.exports=class VestigiumUniverse extends Plugin {
     fs.mkdirSync(dir,{recursive:true});
     let name=file.basename,dest=pathMod.join(dir,name+".md"),k=2;
     while(fs.existsSync(dest))dest=pathMod.join(dir,name+" ("+(k++)+").md");
-    let body=await this.app.vault.read(file);
+    let body=(await this.app.vault.read(file)).replace(/\r\n/g,"\n");
     const back="obsidian://open?vault="+encodeURIComponent(CFG.name)+"&file="+encodeURIComponent(file.path.replace(/\.md$/,""));
     const meta="from_vault: "+CFG.name+"\nsent: "+stamp()+"\nsource: \""+(move?"moved from ":"")+back+"\"\n";
     body=body.startsWith("---\n")?"---\n"+meta+body.slice(4):"---\n"+meta+"---\n"+body;

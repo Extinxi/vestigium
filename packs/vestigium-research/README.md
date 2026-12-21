@@ -9,7 +9,7 @@ A skill pack from [VESTIGIUM](https://github.com/Extinxi/vestigium). Evidence-le
 /plugin install vestigium-research@vestigium
 ```
 
-Install either the full `vestigium` plugin or the packs you want, not both: the full plugin already holds every pack.
+Install the full `vestigium` plugin or the packs you want, but not both. The full plugin already has everything in the packs.
 
 This pack works on its own. If a VESTIGIUM vault is open, its skills also use it for memory and filing.
 
@@ -32,9 +32,9 @@ This pack works on its own. If a VESTIGIUM vault is open, its skills also use it
 | `vestigium-research:council-reviewer` | Critically evaluate candidate model outputs against evidence and explicit acceptance criteria. |
 | `vestigium-research:cross-model-coordinator` | Coordinate equal Claude and ChatGPT/OpenAI leads and reconcile their proposals. |
 
-`nucleus` is the shared core in every pack: it holds the VESTIGIUM operating method and approval rules that the other skills refer to.
+Every pack includes `nucleus`. It holds the VESTIGIUM operating method and approval rules that the other skills refer to.
 
-Version 1.1.1, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
+Version 1.1.2, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
 
 ## License
 

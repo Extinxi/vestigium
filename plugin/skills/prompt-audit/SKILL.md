@@ -37,5 +37,5 @@ Make the visible VESTIGIUM task setup understandable and efficient. This is an a
 - Retrieve a short candidate list before opening note contents.
 - Use compact handoffs for subagents; request evidence and conclusions, not whole transcripts.
 - Preserve the user's requirements, safety rules and source provenance when trimming context.
-- Test proposed prompt changes against the VESTIGIUM evaluation cases before adopting them.
+- Test proposed prompt changes on a few representative tasks before adopting them.
 - Do not automatically rewrite the live plugin, vault instructions or user memories. Present material changes for review.

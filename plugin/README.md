@@ -1,6 +1,6 @@
 # VESTIGIUM Claude plugin
 
-The plugin half of [VESTIGIUM](../README.md): 12 specialist agents and 23 skills that make Claude work as a lead agent with long-term Obsidian memory and cost-saving model routing.
+The plugin half of [VESTIGIUM](../README.md): 12 specialist agents and 23 skills. Claude works as the lead agent, keeps its long-term memory in Obsidian and hands routine work to cheaper models.
 
 ## Install
 
@@ -11,9 +11,9 @@ The plugin half of [VESTIGIUM](../README.md): 12 specialist agents and 23 skills
 
 Or, from a downloaded copy: `claude --plugin-dir ./plugin`.
 
-Only need part of it? The same skills come as smaller standalone packs (`vestigium-memory`, `vestigium-routing`, `vestigium-research`, `vestigium-builder`). See [Skill packs](../README.md#skill-packs).
+If you only need part of it, the same skills come as smaller standalone packs (`vestigium-memory`, `vestigium-routing`, `vestigium-research`, `vestigium-builder`). See [Skill packs](../README.md#skill-packs).
 
-The plugin works best with the VESTIGIUM vault (`VAULTS/Vestigium`) open as a folder the host can read. Installing skills does not by itself give Claude access to a vault: grant folder access in your host, start read-only if you prefer, and expose only the vault you mean.
+The plugin works best with the VESTIGIUM vault (`VAULTS/Vestigium`) open as a folder the host can read. Installing skills does not give Claude access to a vault. You grant folder access in your host. Share only the vault you mean, and start read-only if you prefer.
 
 ## Skills
 
@@ -75,10 +75,10 @@ Add one component at a time, and only after you've found a real gap.
 
 ## Design boundaries
 
-- No separate VESTIGIUM model, server, database or agent engine. It adds method and memory on top of the host's own tools.
-- No claims of unlimited context. Durable knowledge lives in the vault; only the relevant subset is loaded per task.
-- Progressive disclosure: short always-on rules, focused skills, then targeted notes.
-- Approval rules come from the vault (`06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`), with careful defaults when it can't be read.
-- No claim that a connector, plugin or file is available until it actually is.
+- VESTIGIUM has no model, server, database or agent engine of its own. It adds a method and a memory to the host's own tools.
+- Context is still limited. Durable knowledge stays in the vault, and only the relevant part is loaded for a task.
+- Short rules are always loaded. Skills and notes are loaded when a task needs them.
+- The approval rules come from the vault (`06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`). If that note can't be read, careful defaults apply.
+- A connector, plugin or file is only reported as available once it actually is.
 
 This is an independent, user-authored plugin, not an Anthropic-published one. License: [LICENSE.md](../LICENSE.md).

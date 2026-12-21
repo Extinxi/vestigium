@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.2 (2026-12-22)
+
+- Model routing: the built-in `Explore` agent runs on the lead's model by default, so the routing rules now call it with `model: "haiku"`.
+- Note transfer: notes with Windows line endings no longer get a second frontmatter block, in both `tools/vault_send.py` and the Universe plugin.
+- Approval rules: the `execute` skill, the integration skills and `app-operator` now ask before installing software, as the approval note says.
+- Integration skills no longer mention an app catalogue and an app doctor that don't exist.
+- `check_workspace_links.py` lists each missing link and exits with 1 when it finds one.
+- Fixed the agent run template's date field and the Universe view and command names in the vault guide.
+- Docs: README, architecture, plugin README, pack READMEs and the vault's start pages are rewritten in plainer language, with corrected update instructions.
+- Logo files: removed the embedded Content Credentials metadata. The images look the same.
+
 ## 1.1.1 (2026-12-21)
 
 - Skill packs: agents inside a pack now name skills with the pack's own prefix (for example `vestigium-builder:build`), and mark skills the pack does not carry, instead of pointing at the full plugin's `vestigium:` names. `tools/build_packs.py` does this when it builds the packs; two tests added.

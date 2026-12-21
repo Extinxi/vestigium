@@ -1,8 +1,7 @@
 ---
 type: agent-run
 status: proposed
-created:
-  "{ date }":
+created: {{date}}
 agent:
 recipient:
 task:

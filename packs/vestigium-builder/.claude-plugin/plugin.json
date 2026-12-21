@@ -1,7 +1,7 @@
 {
   "name": "vestigium-builder",
   "displayName": "VESTIGIUM Builder",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Build and run projects: software work, project planning, consistent naming, safe app and MCP integrations, and prompt testing, with engineering and security reviewers.",
   "author": {
     "name": "Extinxi"
