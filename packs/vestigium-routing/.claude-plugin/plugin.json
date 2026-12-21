@@ -1,7 +1,7 @@
 {
   "name": "vestigium-routing",
   "displayName": "VESTIGIUM Routing",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Cost-saving model routing: the lead model plans and reviews, and cheaper subagents do routine work. Includes planning, building and review agents.",
   "author": {
     "name": "Extinxi"

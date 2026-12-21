@@ -34,7 +34,7 @@ This pack works on its own. If a VESTIGIUM vault is open, its skills also use it
 
 `nucleus` is the shared core in every pack: it holds the VESTIGIUM operating method and approval rules that the other skills refer to.
 
-Version 1.1.0, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
+Version 1.1.1, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
 
 ## License
 

@@ -40,6 +40,7 @@ On by default in every Claude Code session started from the repository root. It 
 - **Haiku:** finding files, grepping, reading and summarising notes, vault upkeep, running tests and reporting pass/fail. Use the built-in `Explore` agent or `vestigium:source-scout` / `vestigium:vault-librarian`.
 - **Sonnet:** bounded builds from a clear brief, research, normal code and quality review. Use `vestigium:implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`.
 - **Lead model (inherit):** planning, cross-model coordination, council and security review: `orchestration-planner`, `project-operator`, `cross-model-coordinator`, `council-reviewer`, `security-reviewer`.
+- Agent names above use the full plugin's prefix (`vestigium:`). With a skill pack installed instead, the prefix is the pack's name, for example `vestigium-routing:source-scout`.
 - An agent with no `model:` line (for example `general-purpose`) inherits the lead's model, so pass `model: "haiku"` or `"sonnet"` on the Agent call when the job is routine.
 - Each brief gives the goal, the files, the done-check and what not to touch, and asks for a short answer back.
 - Don't delegate trivial work: a one-file read or a quick edit stays in the lead. Max 3 to 4 workers at once.

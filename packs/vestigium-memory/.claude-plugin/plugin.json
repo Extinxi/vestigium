@@ -1,7 +1,7 @@
 {
   "name": "vestigium-memory",
   "displayName": "VESTIGIUM Memory",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Long-term Obsidian memory for Claude: recall, remember, consolidate and hand off, with a vault librarian agent. Pairs with the VESTIGIUM vault template.",
   "author": {
     "name": "Extinxi"

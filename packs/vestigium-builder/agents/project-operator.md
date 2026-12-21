@@ -12,4 +12,6 @@ Use the project names and account handle the user set in their vault profile. Ve
 
 ## Tools
 
-Use when they fit the task: vestigium:project and project-identity; the user's task tracker if one is connected; 04_OPERA/TASKS/TASKS.md; Claude Docs for plans; scheduled tasks for recurring checks.
+Use when they fit the task: vestigium-builder:project and project-identity; the user's task tracker if one is connected; 04_OPERA/TASKS/TASKS.md; Claude Docs for plans; scheduled tasks for recurring checks.
+
+This agent ships in the `vestigium-builder` pack. A VESTIGIUM skill named above that this pack does not include comes from the full `vestigium` plugin or another VESTIGIUM pack; skip it if it is not installed.

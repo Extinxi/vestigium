@@ -139,7 +139,7 @@ Don't need everything? The same skills also come as four smaller plugins. Each p
 /plugin install vestigium-routing@vestigium
 ```
 
-Every pack also carries `nucleus`, the shared core with the operating method and approval rules. Install either the full `vestigium` plugin or the packs you want, not both. The packs are generated from `plugin/` by `tools/build_packs.py`, so they always match the full plugin; see each pack's README in `packs/` for its agents.
+Agents and skills in a pack are named after the pack, for example `/vestigium-routing:orchestrate` and `vestigium-routing:source-scout`. Every pack also carries `nucleus`, the shared core with the operating method and approval rules. Install either the full `vestigium` plugin or the packs you want, not both. The packs are generated from `plugin/` by `tools/build_packs.py`, so they always match the full plugin; see each pack's README in `packs/` for its agents.
 
 ## Tools and tests
 

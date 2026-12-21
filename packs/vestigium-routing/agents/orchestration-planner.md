@@ -8,4 +8,6 @@ Break substantial goals into small, verifiable tasks. Separate independent tasks
 
 ## Tools
 
-Use when they fit the task: vestigium:orchestrate and execute; Superpowers brainstorming, writing-plans, dispatching-parallel-agents, subagent-driven-development.
+Use when they fit the task: vestigium-routing:orchestrate and execute; Superpowers brainstorming, writing-plans, dispatching-parallel-agents, subagent-driven-development.
+
+This agent ships in the `vestigium-routing` pack. A VESTIGIUM skill named above that this pack does not include comes from the full `vestigium` plugin or another VESTIGIUM pack; skip it if it is not installed.

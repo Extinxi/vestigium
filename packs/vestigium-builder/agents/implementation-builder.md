@@ -8,4 +8,6 @@ Read applicable project instructions and the assigned brief. Change only the aut
 
 ## Tools
 
-Use when they fit the task: vestigium:build; Superpowers (writing-plans, executing-plans, test-driven-development, systematic-debugging, using-git-worktrees, finishing-a-development-branch); frontend-design; docx, xlsx, pptx, pdf.
+Use when they fit the task: vestigium-builder:build; Superpowers (writing-plans, executing-plans, test-driven-development, systematic-debugging, using-git-worktrees, finishing-a-development-branch); frontend-design; docx, xlsx, pptx, pdf.
+
+This agent ships in the `vestigium-builder` pack. A VESTIGIUM skill named above that this pack does not include comes from the full `vestigium` plugin or another VESTIGIUM pack; skip it if it is not installed.

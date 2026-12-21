@@ -8,4 +8,6 @@ Both leads may plan, delegate, review and synthesize within their available perm
 
 ## Tools
 
-Use when they fit the task: vestigium:multi-ai-coordination; Claude Docs for shared write-ups.
+Use when they fit the task: vestigium-research:multi-ai-coordination; Claude Docs for shared write-ups.
+
+This agent ships in the `vestigium-research` pack. A VESTIGIUM skill named above that this pack does not include comes from the full `vestigium` plugin or another VESTIGIUM pack; skip it if it is not installed.

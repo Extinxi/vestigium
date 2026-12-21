@@ -119,6 +119,30 @@ def pack_readme(pack: dict, skills: list[str], version: str) -> str:
     return "\n".join(lines)
 
 
+def adapt_agent(text: str, pack_name: str, skills: list[str]) -> str:
+    """Point an agent's skill references at the pack it ships in.
+
+    The full plugin names skills as `vestigium:<skill>`. Inside a pack that
+    prefix is wrong: a skill in the pack becomes `<pack>:<skill>`, and a skill
+    the pack does not carry loses the prefix and is marked as coming from
+    elsewhere.
+    """
+
+    def swap(match: re.Match) -> str:
+        skill = match.group(1)
+        if skill in skills:
+            return f"{pack_name}:{skill}"
+        return f"{skill} (not in this pack)"
+
+    text = re.sub(r"\bvestigium:([a-z0-9-]+)", swap, text)
+    note = (
+        f"\n\nThis agent ships in the `{pack_name}` pack. A VESTIGIUM skill named above "
+        "that this pack does not include comes from the full `vestigium` plugin or another "
+        "VESTIGIUM pack; skip it if it is not installed.\n"
+    )
+    return text.rstrip("\n") + note
+
+
 def build_pack(pack: dict, config: dict, base: dict, dest: Path) -> None:
     skills = list(config.get("core_skills", []))
     skills += [s for s in pack["skills"] if s not in skills]
@@ -129,7 +153,10 @@ def build_pack(pack: dict, config: dict, base: dict, dest: Path) -> None:
         shutil.copytree(PLUGIN / "skills" / skill, dest / "skills" / skill)
     (dest / "agents").mkdir()
     for agent in pack["agents"]:
-        shutil.copy2(PLUGIN / "agents" / f"{agent}.md", dest / "agents" / f"{agent}.md")
+        source = (PLUGIN / "agents" / f"{agent}.md").read_text(encoding="utf-8")
+        (dest / "agents" / f"{agent}.md").write_text(
+            adapt_agent(source, pack["name"], skills), encoding="utf-8"
+        )
     shutil.copy2(PLUGIN / "LICENSE.md", dest / "LICENSE.md")
     icon = PLUGIN / ".claude-plugin" / "icon.png"
     if icon.exists():

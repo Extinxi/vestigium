@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (2026-12-21)
+
+- Skill packs: agents inside a pack now name skills with the pack's own prefix (for example `vestigium-builder:build`), and mark skills the pack does not carry, instead of pointing at the full plugin's `vestigium:` names. `tools/build_packs.py` does this when it builds the packs; two tests added.
+- Docs: README, `CLAUDE.md` files and the Working Protocol explain how agent and skill names change when you install a pack instead of the full plugin.
+- README: status and update section; Universe screenshot.
+
 ## 1.1.0 (2026-12-21)
 
 - Skill packs: the plugin's skills and agents now also install as four standalone plugins from the same marketplace: `vestigium-memory`, `vestigium-routing`, `vestigium-research` and `vestigium-builder`.

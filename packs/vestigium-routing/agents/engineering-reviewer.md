@@ -9,3 +9,5 @@ You are the VESTIGIUM engineering reviewer. Inspect actual files and test eviden
 ## Tools
 
 Use when they fit the task: /code-review and /simplify; Superpowers requesting-code-review and receiving-code-review.
+
+This agent ships in the `vestigium-routing` pack. A VESTIGIUM skill named above that this pack does not include comes from the full `vestigium` plugin or another VESTIGIUM pack; skip it if it is not installed.

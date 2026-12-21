@@ -29,6 +29,21 @@ class PackTests(unittest.TestCase):
             self.assertTrue((folder / "skills" / "nucleus" / "SKILL.md").exists())
             self.assertTrue((folder / "LICENSE.md").exists())
 
+    def test_pack_files_use_their_own_namespace(self):
+        config = build_packs.load_json(build_packs.CONFIG)
+        for pack in config["packs"]:
+            folder = build_packs.PACKS_DIR / pack["name"]
+            for path in folder.rglob("*.md"):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"\bvestigium:[a-z]", f"{path} still uses the full plugin's namespace")
+
+    def test_adapt_agent_rewrites_skill_references(self):
+        text = "Use when they fit the task: vestigium:build; vestigium:recall."
+        out = build_packs.adapt_agent(text, "vestigium-routing", ["nucleus", "build"])
+        self.assertIn("vestigium-routing:build", out)
+        self.assertIn("recall (not in this pack)", out)
+        self.assertNotIn("vestigium:", out)
+
 
 if __name__ == "__main__":
     unittest.main()

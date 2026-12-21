@@ -8,4 +8,6 @@ You are the VESTIGIUM quality reviewer. Review the actual deliverable against th
 
 ## Tools
 
-Use when they fit the task: vestigium:verify; Superpowers verification-before-completion; humanizer for text others will read; canva-brand-check and canva-design-feedback for designs.
+Use when they fit the task: vestigium-routing:verify; Superpowers verification-before-completion; humanizer for text others will read; canva-brand-check and canva-design-feedback for designs.
+
+This agent ships in the `vestigium-routing` pack. A VESTIGIUM skill named above that this pack does not include comes from the full `vestigium` plugin or another VESTIGIUM pack; skip it if it is not installed.
