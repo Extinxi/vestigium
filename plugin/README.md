@@ -11,6 +11,8 @@ The plugin half of [VESTIGIUM](../README.md): 12 specialist agents and 23 skills
 
 Or, from a downloaded copy: `claude --plugin-dir ./plugin`.
 
+Only need part of it? The same skills come as smaller standalone packs (`vestigium-memory`, `vestigium-routing`, `vestigium-research`, `vestigium-builder`). See [Skill packs](../README.md#skill-packs).
+
 The plugin works best with the VESTIGIUM vault (`VAULTS/Vestigium`) open as a folder the host can read. Installing skills does not by itself give Claude access to a vault: grant folder access in your host, start read-only if you prefer, and expose only the vault you mean.
 
 ## Skills

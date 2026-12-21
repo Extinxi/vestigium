@@ -23,6 +23,8 @@ This document explains how VESTIGIUM is put together and why. For setup, see the
 └──────────────────────────────────────────────────────────────┘
 ```
 
+The plugin is also split into four standalone **skill packs** (`packs/`): memory, routing, research and builder. They are generated from `plugin/` by `tools/build_packs.py` (config in `packs/packs.json`), so `plugin/` stays the single source and a test fails if a pack drifts. Each pack carries the shared `nucleus` skill, because the other skills point to its approval rules.
+
 VESTIGIUM deliberately adds **no** server, database, embedding index or custom model. Everything is plain files that the host already knows how to read. This keeps it portable, inspectable and cheap.
 
 ## 2. Model routing

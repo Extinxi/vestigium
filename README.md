@@ -91,7 +91,7 @@ The vault ships with **Vestigium Universe**, an Obsidian plugin that draws the v
    /plugin marketplace add Extinxi/vestigium
    /plugin install vestigium@vestigium
    ```
-   Or load it locally with `claude --plugin-dir ./plugin`.
+   Or load it locally with `claude --plugin-dir ./plugin`. Only want part of it? Install a [skill pack](#skill-packs) instead.
 3. **Open the vault.** In Obsidian choose *Open folder as vault* and pick `VAULTS/Vestigium`. Allow community plugins so the Universe view loads.
 4. **Make it yours.** Start Claude Code in the repository root and ask it to read `VAULTS/Vestigium/README_FIRST.md`. Fill in your profile and preferences, and adjust `06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`.
 5. **Work.** Ask for anything. Skills load automatically; type `/vestigium:nucleus` to force the VESTIGIUM workflow.
@@ -117,6 +117,24 @@ Want a separate vault for a big topic? See `VAULTS/Vestigium/00_NUCLEUS/Vault Re
 
 **Skills:** `nucleus` (entry point), `execute`, `orchestrate`, `context`, `recall`, `remember`, `memory-maintenance`, `session-close`, `research`, `deep-research`, `verify`, `build`, `project`, `project-identity`, `prompt-audit`, `prompt-lab`, `capability-engineering`, `council-review`, `multi-ai-coordination`, `integrations`, `app-integration`, `review-vault`, `universe`.
 
+## Skill packs
+
+Don't need everything? The same skills also come as four smaller plugins. Each pack is standalone and installs from the same marketplace:
+
+| Pack | What it does | Skills |
+| --- | --- | --- |
+| `vestigium-memory` | Long-term Obsidian memory: recall, remember, consolidate, hand off. Needs a vault. | recall, remember, memory-maintenance, review-vault, session-close, context, universe |
+| `vestigium-routing` | Cost-saving model routing: the lead plans and reviews, cheaper subagents do routine work | orchestrate, execute, verify, capability-engineering |
+| `vestigium-research` | Evidence-led research, deep research and multi-model council reviews | research, deep-research, council-review, multi-ai-coordination, verify |
+| `vestigium-builder` | Software and project work, safe app and MCP integrations, prompt testing | build, project, project-identity, app-integration, integrations, prompt-audit, prompt-lab, verify |
+
+```
+/plugin marketplace add Extinxi/vestigium
+/plugin install vestigium-routing@vestigium
+```
+
+Every pack also carries `nucleus`, the shared core with the operating method and approval rules. Install either the full `vestigium` plugin or the packs you want, not both. The packs are generated from `plugin/` by `tools/build_packs.py`, so they always match the full plugin; see each pack's README in `packs/` for its agents.
+
 ## Tools and tests
 
 ```bash
@@ -125,6 +143,7 @@ python -m unittest discover -p "test_*.py"     # run the test suite
 python build_context.py --scope research --query "evaluation" --summary
 python check_workspace_links.py                 # find broken links in the vault
 python vault_send.py --list                     # list registered vaults
+python build_packs.py                           # rebuild the skill packs after editing plugin/
 ```
 
 ## Design principles

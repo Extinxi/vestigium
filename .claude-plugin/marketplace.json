@@ -1,6 +1,8 @@
 {
   "name": "vestigium",
-  "owner": { "name": "Extinxi" },
+  "owner": {
+    "name": "Extinxi"
+  },
   "description": "VESTIGIUM: long-term Obsidian memory and cost-saving model routing for Claude.",
   "plugins": [
     {
@@ -8,6 +10,30 @@
       "source": "./plugin",
       "description": "Lead-agent workflow with model routing, 12 specialist agents and 23 skills, backed by an Obsidian vault.",
       "category": "productivity"
+    },
+    {
+      "name": "vestigium-memory",
+      "source": "./packs/vestigium-memory",
+      "description": "Long-term Obsidian memory for Claude: recall, remember, consolidate and hand off, with a vault librarian agent. Pairs with the VESTIGIUM vault template.",
+      "category": "productivity"
+    },
+    {
+      "name": "vestigium-routing",
+      "source": "./packs/vestigium-routing",
+      "description": "Cost-saving model routing: the lead model plans and reviews, and cheaper subagents do routine work. Includes planning, building and review agents.",
+      "category": "productivity"
+    },
+    {
+      "name": "vestigium-research",
+      "source": "./packs/vestigium-research",
+      "description": "Evidence-led research: quick checks, multi-source deep research, and council reviews that compare independent answers from Claude and other models.",
+      "category": "productivity"
+    },
+    {
+      "name": "vestigium-builder",
+      "source": "./packs/vestigium-builder",
+      "description": "Build and run projects: software work, project planning, consistent naming, safe app and MCP integrations, and prompt testing, with engineering and security reviewers.",
+      "category": "development"
     }
   ]
 }

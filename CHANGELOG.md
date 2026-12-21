@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+
+- Skill packs: the plugin's skills and agents now also install as four standalone plugins from the same marketplace: `vestigium-memory`, `vestigium-routing`, `vestigium-research` and `vestigium-builder`.
+- `tools/build_packs.py` generates the packs from `plugin/` and checks they stay in sync; tests added.
+
 ## 1.0.0 (2026-12-20)
 
 First public release.

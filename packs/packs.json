@@ -1,0 +1,46 @@
+{
+  "_comment": "Skill packs are generated from plugin/ by tools/build_packs.py. Edit skills and agents in plugin/, then run the script. Never edit packs/<name>/ by hand.",
+  "core_skills": ["nucleus"],
+  "packs": [
+    {
+      "name": "vestigium-memory",
+      "displayName": "VESTIGIUM Memory",
+      "description": "Long-term Obsidian memory for Claude: recall, remember, consolidate and hand off, with a vault librarian agent. Pairs with the VESTIGIUM vault template.",
+      "category": "productivity",
+      "keywords": ["memory", "obsidian", "knowledge", "context-engineering", "handoff"],
+      "needs_vault": true,
+      "skills": ["recall", "remember", "memory-maintenance", "review-vault", "session-close", "context", "universe"],
+      "agents": ["vault-librarian", "source-scout"]
+    },
+    {
+      "name": "vestigium-routing",
+      "displayName": "VESTIGIUM Routing",
+      "description": "Cost-saving model routing: the lead model plans and reviews, and cheaper subagents do routine work. Includes planning, building and review agents.",
+      "category": "productivity",
+      "keywords": ["model-routing", "subagents", "orchestration", "cost-saving", "verification", "task-decomposition"],
+      "needs_vault": false,
+      "skills": ["orchestrate", "execute", "verify", "capability-engineering"],
+      "agents": ["orchestration-planner", "implementation-builder", "quality-reviewer", "engineering-reviewer", "research-analyst", "source-scout", "vault-librarian"]
+    },
+    {
+      "name": "vestigium-research",
+      "displayName": "VESTIGIUM Research",
+      "description": "Evidence-led research: quick checks, multi-source deep research, and council reviews that compare independent answers from Claude and other models.",
+      "category": "productivity",
+      "keywords": ["research", "deep-research", "verification", "multi-ai", "evaluation"],
+      "needs_vault": false,
+      "skills": ["research", "deep-research", "council-review", "multi-ai-coordination", "verify"],
+      "agents": ["research-analyst", "council-reviewer", "cross-model-coordinator"]
+    },
+    {
+      "name": "vestigium-builder",
+      "displayName": "VESTIGIUM Builder",
+      "description": "Build and run projects: software work, project planning, consistent naming, safe app and MCP integrations, and prompt testing, with engineering and security reviewers.",
+      "category": "development",
+      "keywords": ["projects", "app-integration", "mcp", "prompt-testing", "prompt-audit", "project-identity", "security-review"],
+      "needs_vault": false,
+      "skills": ["build", "project", "project-identity", "app-integration", "integrations", "prompt-audit", "prompt-lab", "verify"],
+      "agents": ["engineering-reviewer", "security-reviewer", "project-operator", "app-operator", "implementation-builder"]
+    }
+  ]
+}
