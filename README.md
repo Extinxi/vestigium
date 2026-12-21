@@ -167,6 +167,10 @@ python build_packs.py                           # rebuild the skill packs after 
 - The retrieval tools are simple keyword ranking, meant for small and medium vaults. The included smoke test is a sanity check, not a benchmark.
 - It is not an official Anthropic or Obsidian product.
 
+## Status and updates
+
+VESTIGIUM 1.x is **complete and stable**: everything described above is included, validated and tested. Improvements arrive as new versions; see the [CHANGELOG](CHANGELOG.md) and the [Releases](https://github.com/Extinxi/vestigium/releases) page. To update an installed plugin, run `/plugin marketplace update vestigium` in Claude Code.
+
 ## License
 
 VESTIGIUM is **source-available, not open source**. You may use it for free, change it and fill it with your own content. You may **not** re-upload it elsewhere, sell it or present it as your own work. Forking on GitHub is allowed. Your own notes and vaults are yours. Full terms: **[LICENSE.md](LICENSE.md)**.
