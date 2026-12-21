@@ -62,6 +62,11 @@ The full design is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 ### The vault
 
+<p align="center">
+  <img src="docs/assets/universe-galaxy-view.jpg" alt="The Vestigium Universe plugin showing the hub vault as a galaxy of notes" width="720"><br>
+  <sub>The Vestigium Universe plugin: every note is a star, grouped by theme folder.</sub>
+</p>
+
 Theme folders have Latin names (the system's identity); everything inside is plain English.
 
 | Folder | Holds |
