@@ -54,6 +54,7 @@ The full design is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 | Path | What it is |
 | --- | --- |
 | [`plugin/`](plugin/) | The Claude plugin: 12 agents (`agents/`), 23 skills (`skills/`) and the manifest. |
+| [`packs/`](packs/) | The same skills and agents split into four standalone plugins (memory, routing, research, builder), generated from `plugin/`. See [Skill packs](#skill-packs). |
 | [`VAULTS/Vestigium/`](VAULTS/Vestigium/) | The hub Obsidian vault: folder structure, protocols, templates and the Universe plugin, with no personal content. |
 | [`VAULTS/vaults.json`](VAULTS/vaults.json) | Registry of your vaults, so you can add topic vaults (work, school, a game…) next to the hub. |
 | [`tools/`](tools/) | Python helpers: build a bounded context pack, send notes between vaults, check links, score review panels. Tested. |
