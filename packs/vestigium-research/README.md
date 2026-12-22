@@ -22,7 +22,7 @@ This pack works on its own. If a VESTIGIUM vault is open, its skills also use it
 | `/vestigium-research:deep-research` | Plan and execute multi-source research with source strategy, iterative investigation, evidence tracking and a useful final report. |
 | `/vestigium-research:council-review` | Compare independent Claude and OpenAI answers using evidence and shared criteria. |
 | `/vestigium-research:multi-ai-coordination` | Coordinate Claude and ChatGPT/OpenAI as equal leads in VESTIGIUM. |
-| `/vestigium-research:verify` | Use before declaring a substantial task, research answer, file edit, plan, code change or other deliverable complete; also use when the user asks for a second opinion or quality check. |
+| `/vestigium-research:verify` | Use when the user asks for a check or second opinion, or before finishing work where a mistake would be costly or hard to notice, such as a release, a security change or a large deliverable. |
 
 ## Agents
 
@@ -34,7 +34,7 @@ This pack works on its own. If a VESTIGIUM vault is open, its skills also use it
 
 Every pack includes `nucleus`. It holds the VESTIGIUM operating method and approval rules that the other skills refer to.
 
-Version 1.1.2, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
+Version 1.2.0, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
 
 ## License
 

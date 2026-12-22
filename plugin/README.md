@@ -1,6 +1,6 @@
 # VESTIGIUM Claude plugin
 
-The plugin half of [VESTIGIUM](../README.md): 12 specialist agents and 23 skills. Claude works as the lead agent, keeps its long-term memory in Obsidian and hands routine work to cheaper models.
+The plugin half of [VESTIGIUM](../README.md): 12 specialist agents and 23 skills. Claude works as the lead agent, keeps its long-term memory in Obsidian and hands separate, larger pieces of work to cheaper models.
 
 ## Install
 
@@ -22,8 +22,8 @@ Skills load automatically when relevant. A slash command forces one.
 | Skill | Use |
 | --- | --- |
 | `/vestigium:nucleus` | Entry point: the VESTIGIUM operating method and approval rules |
-| `/vestigium:execute` | Classify, plan, act and verify, proportionate to the task |
-| `/vestigium:orchestrate` | Split substantial work into tasks and route each to the cheapest capable model |
+| `/vestigium:execute` | Carry a task through to a finished result, with as much process as it needs |
+| `/vestigium:orchestrate` | Decide what is worth handing to a subagent, and on which model |
 | `/vestigium:context` | Build a small, relevant context packet; manage long sessions |
 | `/vestigium:recall` | Retrieve relevant vault knowledge |
 | `/vestigium:remember` | Capture durable memory safely |
@@ -31,7 +31,7 @@ Skills load automatically when relevant. A slash command forces one.
 | `/vestigium:session-close` | Preserve progress and write a handoff |
 | `/vestigium:research` | Current, evidence-led research |
 | `/vestigium:deep-research` | Multi-source research with a plan and evidence tracking |
-| `/vestigium:verify` | Check the actual deliverable before calling it done |
+| `/vestigium:verify` | Check the actual deliverable when a mistake would be costly |
 | `/vestigium:build` | Software and technical work |
 | `/vestigium:project` | Plan and run a project |
 | `/vestigium:project-identity` | Keep account and project names consistent everywhere |
@@ -62,7 +62,7 @@ Skills load automatically when relevant. A slash command forces one.
 | `council-reviewer` | Lead | Evaluate candidate outputs against criteria |
 | `cross-model-coordinator` | Lead | Reconcile Claude and ChatGPT/Codex proposals |
 
-Use agents for substantial independent work only. A one-file read or a quick edit stays with the lead.
+Use agents for independent work that is big enough to be worth a brief. A one-file read or a quick edit stays with the lead.
 
 ## Optional companions
 

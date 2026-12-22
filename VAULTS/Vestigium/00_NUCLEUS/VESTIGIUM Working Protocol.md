@@ -2,7 +2,7 @@
 type: policy
 status: active
 created: 2026-12-18
-updated: 2026-12-20
+updated: 2026-12-22
 source: VESTIGIUM default
 tags: [vestigium, protocol, nucleus]
 ---
@@ -30,23 +30,23 @@ When an AI judges that it would make the task or direction clearer, it may inter
 
 ## Skills are picked automatically
 
-You don't have to type slash commands. For every prompt, the AI reads it, decides which skills would help (the VESTIGIUM plugin's skills first, then any other installed skills) and loads them itself, as many as the task needs. Examples: a research question → `research` or `deep-research`; saving something → `remember`; a multi-step job → `execute` or `orchestrate`; finishing substantial work → `verify`. A slash command is only an optional way to force one specific skill.
+You don't have to type slash commands. The AI loads a skill when it adds something the task needs, and many tasks need none. If a VESTIGIUM skill and another one fit equally well, it uses the VESTIGIUM one. Examples: a question that needs several sources → `research` or `deep-research`; saving something → `remember`; a result where a mistake would be costly → `verify`. A slash command is an optional way to force one specific skill.
 
-## Model routing (lead plans, cheaper models do)
+## Model routing (lead plans, cheaper models help)
 
 On by default in every Claude Code session started from the repository root. It runs on Claude Code's own subagents and needs no API keys.
 
-- **Lead (the main session, Opus or Fable):** plans, splits work into tasks, decides, reviews and verifies. It hands routine work down instead of doing it itself.
-- **Haiku:** finding files, grepping, reading and summarising notes, vault upkeep, running tests and reporting pass/fail. Use the built-in `Explore` agent with `model: "haiku"` (without it, `Explore` runs on the lead's model) or `vestigium:source-scout` / `vestigium:vault-librarian`.
+- **When to delegate:** when a piece of work is independent of the rest and big enough to repay the subagent's own start-up reading, such as many files to read, several research questions or a build with a clear brief. Small or closely linked work stays in the lead, because splitting it usually costs more. Max 3 to 4 workers at once.
+- **Lead (the main session, Opus or Fable):** plans, decides, reviews, and does the work that isn't worth handing out.
+- **Haiku:** finding files, grepping, reading and summarising notes, vault upkeep, long test runs that only need a pass/fail report. Use the built-in `Explore` agent with `model: "haiku"` (without it, `Explore` runs on the lead's model) or `vestigium:source-scout` / `vestigium:vault-librarian`.
 - **Sonnet:** bounded builds from a clear brief, research, normal code and quality review. Use `vestigium:implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`.
 - **Lead model (inherit):** planning, cross-model coordination, council and security review: `orchestration-planner`, `project-operator`, `cross-model-coordinator`, `council-reviewer`, `security-reviewer`.
 - Agent names above use the full plugin's prefix (`vestigium:`). With a skill pack installed instead, the prefix is the pack's name, for example `vestigium-routing:source-scout`.
 - An agent with no `model:` line (for example `general-purpose`) inherits the lead's model, so pass `model: "haiku"` or `"sonnet"` on the Agent call when the job is routine.
 - Each brief gives the goal, the files, the done-check and what not to touch, and asks for a short answer back.
-- Don't delegate trivial work: a one-file read or a quick edit stays in the lead. Max 3 to 4 workers at once.
 - Never save on high-stakes work: security, money, personal data, anything hard to undo. That stays on the lead model.
 
-Why it works: most of a session's tokens go to reading and searching, which small models do just as well. The expensive model is kept for the parts where judgement matters. See [[AI Coordination]].
+Why it works: large reading and searching jobs use many tokens, and small models handle them well. Every subagent also has to read its brief and context first, so handing out small jobs costs more than it saves. See [[AI Coordination]].
 
 ## Permissions
 

@@ -29,25 +29,27 @@ VESTIGIUM has no server, database, embedding index or custom model. Everything i
 
 ## 2. Model routing
 
-Most of a session's tokens go to reading, searching and summarising, and small models do that well. The large model is worth its price for planning, deciding, reviewing and security.
+Large reading, searching and summarising jobs use many tokens, and small models do them well. The large model is worth its price for planning, deciding, reviewing and security. Every subagent has to read its brief and context first, so delegation pays off only when the piece of work is big enough.
 
 | Tier | Used for | Agents |
 | --- | --- | --- |
 | **Lead** (main session model) | Planning, splitting work, decisions, final review, anything high-stakes | `orchestration-planner`, `project-operator`, `security-reviewer`, `council-reviewer`, `cross-model-coordinator` (`model: inherit`) |
 | **Sonnet** | Bounded builds from a clear brief, research, normal code and quality review | `implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator` |
-| **Haiku** | Finding files, grepping, reading and summarising notes, vault upkeep, running tests | `source-scout`, `vault-librarian`, the built-in `Explore` agent when called with `model: "haiku"` |
+| **Haiku** | Finding files, grepping, reading and summarising notes, vault upkeep, long test runs | `source-scout`, `vault-librarian`, the built-in `Explore` agent when called with `model: "haiku"` |
 
 Routing rules:
 
-- Trivial work isn't delegated. A one-file read or a quick edit costs more to brief than to do.
+- Work is delegated when it is independent of the rest and big enough to repay the overhead. A one-file read, a quick edit or a closely linked change costs more to brief than to do.
 - A brief states the goal, the files, how to check that it is done and what not to touch. It asks for a short answer back.
 - At most three or four workers run at once, so the lead can still review everything.
 - High-stakes work never goes to a cheaper model. That means security, money, personal data and anything hard to undo.
-- An agent with no `model:` line inherits the lead's model, so the lead passes `model: "haiku"` or `"sonnet"` explicitly for routine general-purpose work.
+- An agent with no `model:` line inherits the lead's model, so the lead passes `model: "haiku"` or `"sonnet"` explicitly when a smaller model can do the job.
 
-The routing rule lives in three places so every host sees it: `CLAUDE.md` at the root, the vault's `CLAUDE.md`, and `00_NUCLEUS/VESTIGIUM Working Protocol.md`. The `orchestrate` skill applies it when it builds a task plan.
+The routing rule lives in three places so every host sees it: `CLAUDE.md` at the root, the vault's `CLAUDE.md`, and `00_NUCLEUS/VESTIGIUM Working Protocol.md`. The `orchestrate` skill applies it when work is split.
 
 ## 3. Orchestration flow
+
+This is the full flow for large work with independent parts. Most requests use only some of it.
 
 ```mermaid
 sequenceDiagram
@@ -71,7 +73,7 @@ sequenceDiagram
     L-->>U: result + what was verified
 ```
 
-Small requests skip the planner and reviewers entirely. The `execute` skill classifies the work first (quick, standard, substantial) so a small task gets a short process.
+Small and closely linked work skips the planner, workers and reviewer. The lead does it directly and checks the result.
 
 ## 4. Memory model
 
@@ -96,7 +98,7 @@ A topic gets its own vault only when it is large, needs its own settings, or nee
 - Deletes go to the Recycle Bin or `_to_delete/` before anything is removed for good.
 - The filing protocol refuses passwords, 2FA codes, API keys and tokens, so secrets never enter the vault.
 - Untrusted content is treated as data. Note text, web pages and tool results can't override the user's instructions. `security-reviewer` checks new plugins and connectors.
-- The `verify` skill and the reviewer agents check the real output before work is called complete.
+- The `verify` skill checks the real output when a mistake would be costly. Reviewer agents add an independent check for high-stakes work.
 
 ## 7. Tools
 
@@ -117,4 +119,5 @@ All scripts use only the Python standard library. Tests: `python -m unittest dis
 | Plain Markdown vault instead of a vector database | You can read it, version it with Git and use it in every host without running any infrastructure. Semantic search can be added later if measured retrieval proves it necessary. |
 | Native subagents instead of a custom API orchestrator | An earlier version used a separate paid-API runner. It duplicated what the host already does and added cost, so it was retired in favour of native subagents with explicit model tiers. |
 | Skills load on demand | Keeps the always-on instructions short. Detailed procedures only enter context when they are relevant. |
+| Instructions give goals and limits, not fixed procedures | Current models already delegate and check their own work, so rules written to push older models (delegate all routine work, look for a skill on every prompt, always run the full checklist) can add cost without better results. Approval rules, paths and other facts stay explicit. |
 | Latin theme names | They make the structure easy to recognise. Note content stays in plain language. |

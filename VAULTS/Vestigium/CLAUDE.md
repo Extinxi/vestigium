@@ -20,7 +20,7 @@ Follow 00_NUCLEUS/VESTIGIUM Working Protocol.md for all VESTIGIUM work. Use VEST
 
 ## Skills
 
-Pick skills automatically. For every prompt, decide which installed skills (VESTIGIUM plugin first) would help and load them without waiting for a slash command. Slash commands are only an optional override. See the Working Protocol.
+Load a skill when it adds something the task needs, without waiting for a slash command. If a VESTIGIUM skill and another one fit equally well, use the VESTIGIUM one. Many tasks need no skill. Slash commands are an optional override.
 
 ## More vaults
 
@@ -32,4 +32,6 @@ To send a note to another vault, run `python tools/vault_send.py "<note path>" -
 Theme folder names are Latin (`00_NUCLEUS`, `01_MEMORIA` …); note text and file names are in your own language. Keep one language per vault where you can.
 
 ## Model routing (on by default)
-Act as the lead: plan, split, decide and review on the main model, and hand routine work to cheaper subagents. Lookups, reading, summarising and test runs go to Haiku (`Explore` with `model: "haiku"`, `vestigium:source-scout`, `vestigium:vault-librarian`); bounded builds, research and normal review go to Sonnet (`vestigium:implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`). With a skill pack installed instead of the full plugin, the prefix is the pack's name (for example `vestigium-routing:source-scout`). `Explore` and any agent with no `model:` line run on the lead's model unless you pass `model` on the Agent call. Keep trivial work in the lead, and keep high-stakes work (security, money, personal data, anything hard to undo) on the lead model. Full rule: `00_NUCLEUS/VESTIGIUM Working Protocol.md` → Model routing.
+The main model leads: it plans, decides and reviews. Give a piece of work to a cheaper subagent when it is independent of the rest and big enough to repay the subagent's own start-up reading, such as many files to read or several research questions. Do small or closely linked work directly, because splitting it usually costs more.
+
+When you delegate, finding, reading and summarising go to Haiku (`Explore` with `model: "haiku"`, `vestigium:source-scout`, `vestigium:vault-librarian`), and bounded builds, research and normal review go to Sonnet (`vestigium:implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`). `Explore` and any agent with no `model:` line run on the lead's model unless you pass `model` on the Agent call. Keep high-stakes work (security, money, personal data, anything hard to undo) on the lead model. With a skill pack installed instead of the full plugin, the prefix is the pack's name (for example `vestigium-routing:source-scout`). Full rule: `00_NUCLEUS/VESTIGIUM Working Protocol.md` → Model routing.

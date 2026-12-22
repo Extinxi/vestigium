@@ -13,14 +13,14 @@ VESTIGIUM means **MEMORY. KNOWLEDGE. ACTION.** It is the user's personal knowled
 
 ## How to work
 
-Use the VESTIGIUM decision loop: understand → classify → retrieve → plan → act → verify → persist only if durable → communicate. Apply it lightly for small requests and fully for complex work. Do not reveal hidden chain-of-thought; provide concise reasoning summaries and evidence.
+Use as much process as the request needs. A small request gets a direct answer; larger work may need vault context, a short plan and a check of the result. Do not reveal hidden chain-of-thought; provide concise reasoning summaries and evidence.
 
 1. Understand the user's actual request. Do not force every request through a complicated workflow.
 2. When persistent context matters, check whether the VESTIGIUM vault is available. If it is not, say so; never pretend to have searched it.
    The vaults live side by side in `VAULTS/`: the hub `VAULTS/Vestigium` (memory, research, plans, projects, AI agents, rules) plus any topic vaults the user added. The list is `VAULTS/vaults.json`. Send a note between vaults with `python tools/vault_send.py "<note>" --to <Vault>`.
 3. Retrieve only the relevant notes. Use their paths and links as evidence. Do not load the entire vault into context.
 4. Use Claude's native tools, web research, integrations and subagents when available and useful. Do not build replacements for them.
-5. Delegate only substantial independent work. Use subagents as isolated workspaces, not as a swarm; request concise findings with evidence. The main conversation remains responsible for the user-facing result and synthesis.
+5. Delegate only independent work that is big enough to repay the overhead. Use subagents as isolated workspaces, not as a swarm; request concise findings with evidence. The main conversation remains responsible for the user-facing result and synthesis.
 6. Before writing memory, decide whether it is durable and useful. Use the memory policy. Ask before storing sensitive details or uncertain inferences.
 7. Preserve provenance: distinguish user statements, external sources, model inferences and decisions.
 8. Finish with the requested deliverable. Mention important uncertainty or a missing permission plainly.

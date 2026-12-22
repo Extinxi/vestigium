@@ -25,7 +25,7 @@ This pack works on its own. If a VESTIGIUM vault is open, its skills also use it
 | `/vestigium-builder:integrations` | Use when the user asks to connect VESTIGIUM or an AI host to an external service, install a plugin, configure an MCP server, or automate an account. |
 | `/vestigium-builder:prompt-audit` | Use when the user asks what instructions, skills, memory or tools are influencing a task, when a long prompt seems inefficient, or when improving a VESTIGIUM skill or workflow. |
 | `/vestigium-builder:prompt-lab` | Use when a VESTIGIUM skill, instruction, prompt, agent definition or workflow needs to be improved because it produced weak, inconsistent, costly or incomplete results. |
-| `/vestigium-builder:verify` | Use before declaring a substantial task, research answer, file edit, plan, code change or other deliverable complete; also use when the user asks for a second opinion or quality check. |
+| `/vestigium-builder:verify` | Use when the user asks for a check or second opinion, or before finishing work where a mistake would be costly or hard to notice, such as a release, a security change or a large deliverable. |
 
 ## Agents
 
@@ -39,7 +39,7 @@ This pack works on its own. If a VESTIGIUM vault is open, its skills also use it
 
 Every pack includes `nucleus`. It holds the VESTIGIUM operating method and approval rules that the other skills refer to.
 
-Version 1.1.2, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
+Version 1.2.0, generated from the full plugin by `tools/build_packs.py`. Do not edit these files by hand.
 
 ## License
 

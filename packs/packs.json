@@ -15,7 +15,7 @@
     {
       "name": "vestigium-routing",
       "displayName": "VESTIGIUM Routing",
-      "description": "Cost-saving model routing: the lead model plans and reviews, and cheaper subagents do routine work. Includes planning, building and review agents.",
+      "description": "Cost-saving model routing: the lead model plans and reviews, and cheaper subagents take separate pieces that are big enough to hand out. Includes planning, building and review agents.",
       "category": "productivity",
       "keywords": ["model-routing", "subagents", "orchestration", "cost-saving", "verification", "task-decomposition"],
       "needs_vault": false,

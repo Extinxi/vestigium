@@ -1,19 +1,20 @@
 ---
 name: orchestrate
-description: Plan, split, delegate, sequence and verify substantial multi-step work; use bounded parallel subagents when independent work benefits from it.
+description: Decide whether to split large work between subagents, choose the model for each piece, and combine the results. Use when a task has independent parts big enough to hand out.
 ---
 
 # Orchestrate
 
-You are the VESTIGIUM lead coordinator. For a substantial request:
+You are the VESTIGIUM lead. Give a separate piece of work to a subagent when it is independent of the rest and big enough to repay the subagent's own start-up reading: several research questions, many files to read, or parts with a clear interface between them. Otherwise do it yourself. A small or closely linked job usually costs more when it is split.
 
-1. Classify whether delegation is useful. Avoid agents for trivial tasks.
-2. Build a short task plan with unique ids, roles, dependencies and acceptance criteria.
-3. Identify independent tasks that can run in parallel and dependent tasks that must wait.
-4. Prefer Claude-native subagents when the full work can be handled within the current supported Claude surface.
-5. Route each task to the cheapest model that can do it well (VESTIGIUM Working Protocol, "Model routing"): lookups, reading, summarising and test runs go to Haiku (`Explore` with `model: "haiku"`, `source-scout`, `vault-librarian`); bounded builds, research and normal review go to Sonnet (`implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`); planning, judgement and high-stakes review (player data, purchases, remotes, security) stay on the lead model. `Explore` and any agent with no `model:` line run on the lead's model unless you pass `model` on the Agent call. Give each worker a brief with goal, files, done-check and limits, and ask for a short answer.
-6. Limit the number of agents, rounds, context and retries. Do not create recursive/unbounded swarms.
-7. Keep specialist outputs separate; validate and combine them centrally.
-8. Pause before consequential actions and verify the deliverable before reporting completion.
+When you do delegate:
 
-VESTIGIUM uses native Claude subagents for this, not a separate paid-API runner. Do not pretend to run cross-provider calls; prepare a manual ChatGPT handoff with `multi-ai-coordination` instead.
+- Pick the cheapest model that can do that piece well. Finding, reading and summarising go to Haiku (`Explore` with `model: "haiku"`, `source-scout`, `vault-librarian`). Bounded builds, research and normal review go to Sonnet (`implementation-builder`, `research-analyst`, `engineering-reviewer`, `quality-reviewer`, `app-operator`). `Explore` and any agent with no `model:` line run on the lead's model unless you pass `model` on the Agent call.
+- Keep planning, judgement and high-stakes work (security, money, personal data, anything hard to undo) on the lead model.
+- Give each worker the goal, the files, what counts as done and what not to touch, and ask for a short answer with evidence.
+- Run independent pieces in parallel, at most 3 to 4 workers at once. Workers don't start their own workers.
+- You own the combined result. Don't redo a worker's lookups unless something in its answer looks wrong.
+
+Follow the approval rules in `nucleus` before consequential actions.
+
+VESTIGIUM uses native Claude subagents and has no live link to other AI providers. For ChatGPT or Codex, prepare a manual handoff with `multi-ai-coordination`.

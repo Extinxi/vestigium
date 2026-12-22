@@ -1,6 +1,6 @@
 ---
 name: quality-reviewer
-description: Independent reviewer for substantial VESTIGIUM deliverables. Check the user's requirements, evidence, completeness, consistency and unsupported claims without repeating the main agent's work.
+description: Independent reviewer for VESTIGIUM deliverables where a mistake would be costly. Check the user's requirements, evidence, completeness, consistency and unsupported claims without repeating the main agent's work.
 model: sonnet
 ---
 

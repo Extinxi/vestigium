@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+Instructions updated for current Claude models. They already delegate and check their own work, so rules written to push older models can add cost without better results.
+
+- Model routing: a subagent gets a piece of work when it is independent and big enough to be worth it, instead of all routine work. Which model does what is unchanged.
+- Skills: loaded when they add something the task needs, instead of a check for skills on every prompt.
+- `orchestrate`, `execute` and `verify`: goals, limits and useful checks replace the long fixed step lists. Their descriptions are narrower, so they load less often on small tasks.
+- `nucleus`, `capability-engineering` and `build`: removed fixed work loops and the required plan before every multi-file change.
+- `prompt-lab`: added guidance on writing instructions for current models and reviewing them when a new model comes out.
+- README, architecture and pack descriptions match the new rules.
+- `quality-reviewer`: meant for deliverables where a mistake would be costly, not every substantial one.
+- Unchanged: approval rules, including asking before installs, and the model each agent runs on.
+
 ## 1.1.2 (2026-12-22)
 
 - Model routing: the built-in `Explore` agent runs on the lead's model by default, so the routing rules now call it with `model: "haiku"`.

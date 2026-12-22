@@ -1,7 +1,7 @@
 {
   "name": "vestigium",
   "displayName": "VESTIGIUM",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Turns Claude into a lead agent with long-term Obsidian memory: cost-saving model routing to cheaper subagents, 12 specialist agents, 23 skills for research, memory, planning and verification, and safe approval rules.",
   "author": {
     "name": "Extinxi"

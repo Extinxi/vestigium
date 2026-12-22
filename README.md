@@ -12,7 +12,7 @@ Long-term memory and cost-saving model routing for Claude, built on an Obsidian 
 
 VESTIGIUM gives Claude (Claude Code, Claude Desktop or Cowork) a long-term memory and a way to spend fewer tokens. The memory is an Obsidian vault of plain Markdown notes. Claude reads the notes a task needs and saves what's worth keeping, so a new chat doesn't start from zero.
 
-To save tokens, your main model does the planning, deciding and reviewing. Searching, reading, summarising and test runs go to cheaper subagents. There are 12 of these specialists and 23 skills, covering research, memory, planning, building, review and verification.
+To save tokens, your main model does the planning, deciding and reviewing. Large pieces of searching, reading, research or building can go to cheaper subagents, and small jobs are done directly. There are 12 of these specialists and 23 skills, covering research, memory, planning, building, review and verification.
 
 A set of written approval rules says what an AI may do alone and what always needs your yes.
 
@@ -23,10 +23,10 @@ This is the structure I use every day, with my personal notes taken out. You fil
 | Problem | What VESTIGIUM does |
 | --- | --- |
 | Every new chat starts from zero. | What you want to keep is stored in Markdown notes. Agents read only the notes a task needs, and a fixed protocol says how results are filed. |
-| Big models are expensive, and most of a session is reading and searching. | The lead model plans, decides and reviews. Haiku handles lookups and summaries. Sonnet handles well-defined builds and normal review. |
-| One agent doing everything loses focus and context. | Work is split into short briefs for specialist agents. Each brief has a goal, a list of files the agent owns, a check for when it's done, and a short report back. |
+| Big models are expensive, and most of a session is reading and searching. | The lead model plans, decides and reviews. When a piece of work is separate and big enough, Haiku takes searching and summaries, and Sonnet takes well-defined builds and normal review. |
+| One agent doing everything loses focus and context. | Large work can be split into short briefs for specialist agents. Each brief has a goal, a list of files the agent owns, a check for when it's done, and a short report back. |
 | Agents act without asking, or ask about everything. | `Autonomy and Approval Rules` lets them tidy freely. Money, publishing and anything hard to undo need your yes. |
-| AI says it's done without checking. | A `verify` skill and separate reviewer agents check the actual result before anything is reported as finished. |
+| AI says it's done without checking. | A `verify` skill checks the actual result when a mistake would be costly, and separate reviewer agents are there for high-stakes work. |
 
 ## How it works
 
@@ -40,10 +40,10 @@ flowchart LR
     L <-->|retrieve / file| V[("Obsidian vault<br/>MEMORIA · SCIENTIA · OPERA<br/>TUTELA · HISTORIA …")]
 ```
 
-1. Work out how big the request is: quick, standard or substantial.
-2. Read the relevant notes from the vault, in this order: stable rules, active project, durable knowledge, archive.
-3. Split substantial work into tasks with dependencies and acceptance criteria. Each task goes to the cheapest model that can do it well.
-4. Do the work, then check the results against the brief before reporting them.
+1. Use as much process as the request needs. A quick question gets a direct answer.
+2. Read the notes the task needs from the vault, in this order: stable rules, active project, durable knowledge, archive.
+3. Do small or closely linked work directly. Hand a piece to a subagent when it is independent and big enough to be worth it, on the cheapest model that can do it well.
+4. Check the result against the request, and say what was checked.
 5. Save anything worth keeping (decisions, research, preferences, project state) to the vault and log it in the changelog.
 
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -130,7 +130,7 @@ The same skills also come as four smaller plugins, if you only need part of it. 
 | Pack | What it does | Skills |
 | --- | --- | --- |
 | `vestigium-memory` | Long-term Obsidian memory: recall, remember, consolidate, hand off. Needs a vault. | recall, remember, memory-maintenance, review-vault, session-close, context, universe |
-| `vestigium-routing` | Cost-saving model routing: the lead plans and reviews, cheaper subagents do routine work | orchestrate, execute, verify, capability-engineering |
+| `vestigium-routing` | Cost-saving model routing: the lead plans and reviews, cheaper subagents take separate pieces that are big enough to hand out | orchestrate, execute, verify, capability-engineering |
 | `vestigium-research` | Evidence-led research, deep research and multi-model council reviews | research, deep-research, council-review, multi-ai-coordination, verify |
 | `vestigium-builder` | Software and project work, safe app and MCP integrations, prompt testing | build, project, project-identity, app-integration, integrations, prompt-audit, prompt-lab, verify |
 
@@ -157,7 +157,8 @@ python build_packs.py                           # rebuild the skill packs after 
 - If something only exists in a chat, it isn't saved. The vault is the record.
 - Context windows are finite, so agents load the smallest set of notes that answers the task.
 - VESTIGIUM adds a method and a memory to the tools, subagents and skills Claude already has. It has no model, server or database of its own.
-- Routine work goes to a cheaper model. Judgement and high-stakes work stay with the lead.
+- Separate, larger pieces of work can go to a cheaper model. Small jobs, judgement and high-stakes work stay with the lead.
+- Instructions give the goal, the facts and the real limits. The model chooses the method.
 - Work is checked against the real output before anyone calls it done.
 - The approval rules are a note you can open and edit, so you decide what the agents may do.
 

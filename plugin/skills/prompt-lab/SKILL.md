@@ -22,6 +22,10 @@ Do not optimise instructions by taste alone. Treat a prompt or skill as a versio
 - Put stable rules in concise top-level instructions; put procedures and examples in on-demand skills/references.
 - Specify inputs, task boundaries, tool permissions, output format and acceptance criteria.
 - Prefer explicit evidence requirements and stop conditions over vague instructions like “be very smart”.
+- State the goal, the facts the model can't know, the real limits and what counts as done. Use numbered steps only when the order matters.
+- Write a rule once, in a normal voice, with its reason. Words like "always" and "for every prompt", and capitals for emphasis, can make current models do extra work.
+- Name a specific check to run instead of a general "double-check your work". Offer subagents and skills with the condition that makes them worth using.
+- When a new main model comes out, review rules that were written to push an older one. Smaller models may still need clear steps.
 - Do not stuff examples, all vault content or every possible tool into every prompt.
 - Do not instruct models to reveal private chain-of-thought. Ask for a concise rationale, evidence, assumptions and conclusion.
 

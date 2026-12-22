@@ -7,7 +7,6 @@ description: Improve Claude workflows using context engineering, calibrated reas
 Goal: improve task outcomes without bloating prompts or adding unnecessary dependencies.
 
 ## Before a task
-- Classify: quick answer, research, creation, coding, planning, or consequential action.
 - Identify what must be known and what can be retrieved on demand.
 - Load only the relevant VESTIGIUM skill, vault note and tool instructions.
 - Choose effort appropriate to difficulty; do not demand maximum reasoning for routine work.
@@ -22,17 +21,14 @@ Goal: improve task outcomes without bloating prompts or adding unnecessary depen
 ## Tool and agent use
 - Inspect tool descriptions and permissions before use.
 - Use the narrowest tool and minimum required access.
-- Delegate only independent subtasks with clear inputs, outputs and boundaries.
+- Delegate only independent subtasks that are big enough to repay the overhead, with clear inputs, outputs and boundaries.
 - Keep one owner responsible for integration and final verification.
 - Do not parallelize dependent steps or ask multiple agents the same vague question.
 
-## Execution loop
-1. Understand and plan.
-2. Retrieve evidence/context.
-3. Execute the smallest useful step.
-4. Inspect tool output and update the plan.
-5. Verify against explicit acceptance criteria.
-6. Report what changed, what passed, what remains uncertain.
+## Execution
+- Set the goal, the limits and what counts as done, and leave the method to the model.
+- Change course when tool output contradicts the plan.
+- Report what changed, what was checked and what remains uncertain.
 
 ## Quality gates
 - Code: run tests, inspect diffs, check edge cases and avoid claiming success without results.
