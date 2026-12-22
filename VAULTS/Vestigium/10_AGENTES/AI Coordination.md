@@ -12,9 +12,9 @@ Practices for running several AI agents on one project. Use them according to th
 ## Leads and specialists
 
 - Claude and ChatGPT/OpenAI share planning, review and synthesis authority. Claude resolves an unresolved tie after both leads consider the evidence.
-- Choose a scout for focused lookups, a builder for implementation, a critic for independent review and a librarian for durable notes. One person or agent can cover several roles on small tasks.
+- When work is handed out, choose a scout for focused lookups, a builder for implementation, a critic for independent review and a librarian for durable notes. One person or agent can cover several roles on small tasks.
 - Give each task a goal, owned files, constraints, acceptance checks and a requested response format. Assign separate areas when work runs in parallel.
-- Reserve time and capacity for review. Record skipped reviews explicitly. Avoid spawning an agent for a single simple lookup.
+- Use a separate reviewer when a mistake would be costly. Hand work to an agent only when it is independent and big enough to be worth the brief.
 
 ## Review and the LLM Council
 

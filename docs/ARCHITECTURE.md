@@ -49,7 +49,7 @@ The routing rule lives in three places so every host sees it: `CLAUDE.md` at the
 
 ## 3. Orchestration flow
 
-This is the full flow for large work with independent parts. Most requests use only some of it.
+The planner, workers and reviewer are optional. Most requests use only some of this flow.
 
 ```mermaid
 sequenceDiagram
@@ -61,14 +61,22 @@ sequenceDiagram
     participant V as Vault
     U->>L: request
     L->>V: retrieve relevant notes (context skill)
-    L->>P: substantial? split into tasks with ids, deps, acceptance criteria
-    P-->>L: task plan
-    par independent tasks
-        L->>W: bounded brief
-        W-->>L: short report + evidence
+    alt small or closely linked work
+        L->>L: do it directly
+    else separate pieces that are big enough
+        opt complex dependencies
+            L->>P: split into tasks with acceptance criteria
+            P-->>L: task plan
+        end
+        par independent pieces
+            L->>W: bounded brief
+            W-->>L: short report + evidence
+        end
     end
-    L->>R: check deliverable against the brief
-    R-->>L: pass / issues
+    opt a mistake would be costly
+        L->>R: check deliverable against the brief
+        R-->>L: pass / issues
+    end
     L->>V: file decisions, results, changelog line
     L-->>U: result + what was verified
 ```

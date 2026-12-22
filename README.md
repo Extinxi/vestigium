@@ -32,13 +32,15 @@ This is the structure I use every day, with my personal notes taken out. You fil
 
 ```mermaid
 flowchart LR
-    U([You]) --> L["Lead agent<br/>(main model)<br/>plan · decide · review"]
-    L -->|lookups, reading,<br/>summaries, tests| H["Haiku agents<br/>source-scout<br/>vault-librarian"]
-    L -->|bounded builds,<br/>research, review| S["Sonnet agents<br/>implementation-builder<br/>research-analyst<br/>engineering / quality reviewer"]
-    L -->|security, planning,<br/>high-stakes calls| I["Lead-model agents<br/>security-reviewer<br/>orchestration-planner"]
-    H & S & I -->|short reports| L
+    U([You]) <-->|request / result| L["Lead agent<br/>(main model)<br/>plan · decide · review<br/>does small jobs itself"]
+    L -.->|large searches,<br/>reading, summaries| H["Haiku agents<br/>source-scout<br/>vault-librarian"]
+    L -.->|separate builds,<br/>research, review| S["Sonnet agents<br/>implementation-builder<br/>research-analyst<br/>engineering / quality reviewer"]
+    L -.->|security, planning,<br/>high-stakes calls| I["Lead-model agents<br/>security-reviewer<br/>orchestration-planner"]
+    H & S & I -.->|short reports| L
     L <-->|retrieve / file| V[("Obsidian vault<br/>MEMORIA · SCIENTIA · OPERA<br/>TUTELA · HISTORIA …")]
 ```
+
+Dotted lines are used only when a piece of work is separate and big enough to hand out.
 
 1. Use as much process as the request needs. A quick question gets a direct answer.
 2. Read the notes the task needs from the vault, in this order: stable rules, active project, durable knowledge, archive.
@@ -63,8 +65,8 @@ The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ### The vault
 
 <p align="center">
-  <img src="docs/assets/universe-galaxy-view.jpg" alt="The Vestigium Universe plugin showing the hub vault as a galaxy of notes" width="720"><br>
-  <sub>The Vestigium Universe plugin: every note is a star, grouped by theme folder.</sub>
+  <img src="docs/assets/universe-galaxy-view.jpg" alt="The Vestigium Universe plugin showing the hub vault template in its default logo view" width="720"><br>
+  <sub>The Vestigium Universe plugin: every note is a star. This is the hub vault template in the default logo view.</sub>
 </p>
 
 The theme folders have Latin names. Everything inside them is plain English.
@@ -100,7 +102,7 @@ The vault comes with Vestigium Universe, an Obsidian plugin that draws your note
    Or load it locally with `claude --plugin-dir ./plugin`. Only want part of it? Install a [skill pack](#skill-packs) instead.
 3. **Open the vault.** In Obsidian choose *Open folder as vault* and pick `VAULTS/Vestigium`. Allow community plugins so the Universe view loads.
 4. **Make it yours.** Start Claude Code in the repository root and ask it to read `VAULTS/Vestigium/README_FIRST.md`. Fill in your profile and preferences, and adjust `06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`.
-5. **Work.** Ask for anything. Skills load automatically; type `/vestigium:nucleus` to force the VESTIGIUM workflow.
+5. **Work.** Ask for anything. A skill loads when it helps with the task; type `/vestigium:nucleus` to force the VESTIGIUM workflow.
 
 Want a separate vault for a big topic? See `VAULTS/Vestigium/00_NUCLEUS/Vault Registry.md`.
 
@@ -113,7 +115,7 @@ Want a separate vault for a big topic? See `VAULTS/Vestigium/00_NUCLEUS/Vault Re
 | `implementation-builder` | Sonnet | Build a bounded change with acceptance checks |
 | `research-analyst` | Sonnet | Current web research and source comparison |
 | `engineering-reviewer` | Sonnet | Review code, design and tests |
-| `quality-reviewer` | Sonnet | Independent check of a finished deliverable |
+| `quality-reviewer` | Sonnet | Independent check of a deliverable where a mistake would be costly |
 | `app-operator` | Sonnet | Plan safe connections to apps and services |
 | `orchestration-planner` | Lead model | Split work into tasks with dependencies |
 | `project-operator` | Lead model | Milestones and next actions for a project |

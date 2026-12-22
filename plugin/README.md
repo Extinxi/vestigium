@@ -17,7 +17,7 @@ The plugin works best with the VESTIGIUM vault (`VAULTS/Vestigium`) open as a fo
 
 ## Skills
 
-Skills load automatically when relevant. A slash command forces one.
+A skill loads when it adds something the task needs. A slash command forces one.
 
 | Skill | Use |
 | --- | --- |
@@ -54,7 +54,7 @@ Skills load automatically when relevant. A slash command forces one.
 | `implementation-builder` | Sonnet | Build a bounded change with acceptance checks |
 | `research-analyst` | Sonnet | Web research and source comparison |
 | `engineering-reviewer` | Sonnet | Review code, design and tests |
-| `quality-reviewer` | Sonnet | Independent check of a finished deliverable |
+| `quality-reviewer` | Sonnet | Independent check of a deliverable where a mistake would be costly |
 | `app-operator` | Sonnet | Plan safe app and service integrations |
 | `orchestration-planner` | Lead | Task decomposition with dependencies |
 | `project-operator` | Lead | Milestones and next actions |

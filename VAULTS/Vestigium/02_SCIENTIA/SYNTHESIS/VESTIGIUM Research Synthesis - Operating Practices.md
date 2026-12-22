@@ -2,7 +2,7 @@
 type: research
 status: active
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-22
 tags: [vestigium]
 ---
 
@@ -24,7 +24,7 @@ Which practices make the shared knowledge workspace useful across research, plan
 
 ## VESTIGIUM interpretation
 
-The local protocol already establishes a canonical vault, selective retrieval, equal lead roles and evidence-based handoffs. The project hub still contains early setup actions alongside newer verified work in the implementation record. Refreshing continuity and adding a small measurement loop should yield more value than expanding the note count alone.
+The local protocol already establishes a canonical vault, selective retrieval, equal lead roles and evidence-based handoffs. Keeping project notes current and adding a small measurement loop should yield more value than expanding the note count alone.
 
 ## Limits
 

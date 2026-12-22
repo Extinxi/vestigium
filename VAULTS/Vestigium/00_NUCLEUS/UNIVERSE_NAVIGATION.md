@@ -2,7 +2,7 @@
 type: guide
 status: active
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-22
 tags: [universe, navigation, obsidian]
 ---
 
@@ -24,7 +24,7 @@ The VESTIGIUM Universe plugin opens an animated 3D atlas inside Obsidian. Run **
 
 Each vault is one galaxy. Its regions are the top-level folders, or the `sections` rules in the plugin's `vault.json`. Colours, title and regions are set per vault in that file.
 
-The atlas combines an orbital arrangement with a vertical helix. Colored regions, fine dust, slowly moving filaments and bright centers distinguish the spaces. Stars represent vault files and files in the vault. Dust and filaments are decorative. Link lines use resolved vault links and embeds. Selecting a file highlights its available connections. 
+The atlas combines an orbital arrangement with a vertical helix. Colored regions, fine dust, slowly moving filaments and bright centers distinguish the spaces. Stars represent files in the vault. Dust and filaments are decorative. Link lines use resolved vault links and embeds. Selecting a file highlights its available connections. 
 
 ## Implementation
 

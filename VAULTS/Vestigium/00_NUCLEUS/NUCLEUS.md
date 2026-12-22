@@ -2,7 +2,7 @@
 type: charter
 status: active
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-22
 tags: [nucleus, charter]
 ---
 
@@ -16,7 +16,7 @@ tags: [nucleus, charter]
 
 **Knowledge source:** This Obsidian vault. Search it selectively; never assume all notes are in active context.
 
-**Operating sequence:** Understand → classify → retrieve L0–L3 context selectively → plan when needed → use available host tools/agents → observe → verify → present result → capture durable memory when appropriate.
+**Way of working:** Use as much process as the request needs. Retrieve L0–L3 context selectively, do small work directly, hand out only separate pieces that are big enough, check the result, and save what is worth keeping. See [[VESTIGIUM Working Protocol]].
 
 **Prompt transparency:** Use the VESTIGIUM prompt-audit skill to inspect visible task instructions, loaded skills, retrieved notes and tools. Do not claim to reveal hidden system instructions or private reasoning.
 

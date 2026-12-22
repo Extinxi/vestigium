@@ -9,7 +9,8 @@ Instructions updated for current Claude models. They already delegate and check 
 - `orchestrate`, `execute` and `verify`: goals, limits and useful checks replace the long fixed step lists. Their descriptions are narrower, so they load less often on small tasks.
 - `nucleus`, `capability-engineering` and `build`: removed fixed work loops and the required plan before every multi-file change.
 - `prompt-lab`: added guidance on writing instructions for current models and reviewing them when a new model comes out.
-- README, architecture and pack descriptions match the new rules.
+- README, architecture, pack descriptions and the vault's guide notes match the new rules. Both diagrams now show that small work is done directly and that planners, workers and reviewers are optional.
+- README: new Universe screenshot, made from the vault template as it ships.
 - `quality-reviewer`: meant for deliverables where a mistake would be costly, not every substantial one.
 - Unchanged: approval rules, including asking before installs, and the model each agent runs on.
 
