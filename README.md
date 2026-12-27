@@ -1,188 +1,90 @@
-<p align="center">
-  <img src="docs/assets/vestigium-mark-gold.png" alt="VESTIGIUM mark" width="120">
-</p>
+<p align="center"><img src="docs/assets/vestigium-mark-gold.png" alt="Vestigium's mark" width="110"></p>
+<h1 align="center">Vestigium</h1>
+<p align="center"><b>A second brain for Claude Code and Codex, in plain notes on your own computer.</b></p>
 
-<h1 align="center">VESTIGIUM</h1>
-<p align="center"><b>MEMORY · KNOWLEDGE · ACTION</b><br>
-Long-term memory and cost-saving model routing for Claude, built on an Obsidian vault.</p>
+Vestigium is a plugin. It makes a folder of notes for you, answers from them, saves what should be known next time, and hands large work to helpers on cheaper models. A small program checks the steps that can do harm, so those rules don't depend on the model remembering them.
 
----
+It is the early, small version of [Corvigilium](https://github.com/Extinxi/corvigilium-open), a personal assistant with a window, a voice and local models. Vestigium does the part of it that fits inside an AI you already use.
 
-## What it is
+## What you can say
 
-VESTIGIUM gives Claude (Claude Code, Claude Desktop or Cowork) a long-term memory and a way to spend fewer tokens. The memory is an Obsidian vault of plain Markdown notes. Claude reads the notes a task needs and saves what's worth keeping, so a new chat doesn't start from zero.
-
-To save tokens, your main model does the planning, deciding and reviewing. Large pieces of searching, reading, research or building can go to cheaper subagents, and small jobs are done directly. There are 12 of these specialists and 23 skills, covering research, memory, planning, building, review and verification.
-
-A set of written approval rules says what an AI may do alone and what always needs your yes.
-
-This is the structure I use every day, with my personal notes taken out. You fill it with your own vaults, projects and preferences.
-
-## The problems it solves
-
-| Problem | What VESTIGIUM does |
+| You say | What happens |
 | --- | --- |
-| Every new chat starts from zero. | What you want to keep is stored in Markdown notes. Agents read only the notes a task needs, and a fixed protocol says how results are filed. |
-| Big models are expensive, and most of a session is reading and searching. | The lead model plans, decides and reviews. When a piece of work is separate and big enough, Haiku takes searching and summaries, and Sonnet takes well-defined builds and normal review. |
-| One agent doing everything loses focus and context. | Large work can be split into short briefs for specialist agents. Each brief has a goal, a list of files the agent owns, a check for when it's done, and a short report back. |
-| Agents act without asking, or ask about everything. | `Autonomy and Approval Rules` lets them tidy freely. Money, publishing and anything hard to undo need your yes. |
-| AI says it's done without checking. | A `verify` skill checks the actual result when a mistake would be costly, and separate reviewer agents are there for high-stakes work. |
+| "Make me a vault called My notes" | A folder with a few subfolders and a note that explains them. Open it in Obsidian or any editor |
+| "Remember that my exam is on 2027-01-20" | One line in the memory note, with its date and source. A line about the same thing is shown, so you can say which counts |
+| "What did I decide about the engine?" | An answer with the note it came from. When your notes don't say, it tells you so |
+| "What should I do today?" | Late and coming tasks, active projects and their next step |
+| "Go through these eight reports and compare them" | One helper for each part when the parts don't need each other. Easy work and step-by-step work stay with one |
+| "Is this really finished?" | It looks at the result, and says what was checked and what wasn't |
+| "Tidy my notes" | Broken links, doubles and facts that don't fit together. Nothing is deleted |
 
-## How it works
+## Install
 
-```mermaid
-flowchart LR
-    U([You]) <-->|request / result| L["Lead agent<br/>(main model)<br/>plan · decide · review<br/>does small jobs itself"]
-    L -.->|large searches,<br/>reading, summaries| H["Haiku agents<br/>source-scout<br/>vault-librarian"]
-    L -.->|separate builds,<br/>research, review| S["Sonnet agents<br/>implementation-builder<br/>research-analyst<br/>engineering / quality reviewer"]
-    L -.->|security, planning,<br/>high-stakes calls| I["Lead-model agents<br/>security-reviewer<br/>orchestration-planner"]
-    H & S & I -.->|short reports| L
-    L <-->|retrieve / file| V[("Obsidian vault<br/>MEMORIA · SCIENTIA · OPERA<br/>TUTELA · HISTORIA …")]
-```
+You need [Python](https://www.python.org/downloads/) 3.11 or newer, and on Windows also [Git for Windows](https://git-scm.com/downloads/win), because the guard runs in its shell.
 
-Dotted lines are used only when a piece of work is separate and big enough to hand out.
-
-1. Use as much process as the request needs. A quick question gets a direct answer.
-2. Read the notes the task needs from the vault, in this order: stable rules, active project, durable knowledge, archive.
-3. Do small or closely linked work directly. Hand a piece to a subagent when it is independent and big enough to be worth it, on the cheapest model that can do it well.
-4. Check the result against the request, and say what was checked.
-5. Save anything worth keeping (decisions, research, preferences, project state) to the vault and log it in the changelog.
-
-The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## What's inside
-
-| Path | What it is |
-| --- | --- |
-| [`plugin/`](plugin/) | The Claude plugin: 12 agents (`agents/`), 23 skills (`skills/`) and the manifest. |
-| [`packs/`](packs/) | The same skills and agents split into four standalone plugins (memory, routing, research, builder), generated from `plugin/`. See [Skill packs](#skill-packs). |
-| [`VAULTS/Vestigium/`](VAULTS/Vestigium/) | The hub Obsidian vault: folder structure, protocols, templates and the Universe plugin, with no personal content. |
-| [`VAULTS/vaults.json`](VAULTS/vaults.json) | Registry of your vaults, so you can add topic vaults (work, school, a game…) next to the hub. |
-| [`tools/`](tools/) | Python helpers: build a bounded context pack, send notes between vaults, check links, score review panels. Tested. |
-| [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | Instructions Claude Code and Codex read when started in this folder. |
-| [`docs/`](docs/) | Architecture and design notes. |
-
-### The vault
-
-<p align="center">
-  <img src="docs/assets/universe-galaxy-view.jpg" alt="The Vestigium Universe plugin showing the hub vault template in its default logo view" width="720"><br>
-  <sub>The Vestigium Universe plugin: every note is a star. This is the hub vault template in the default logo view.</sub>
-</p>
-
-The theme folders have Latin names. Everything inside them is plain English.
-
-| Folder | Holds |
-| --- | --- |
-| `00_NUCLEUS` | Operating rules: working protocol, sorting guide, capture and filing protocol |
-| `01_MEMORIA` | Durable memory: profile, preferences, semantic, episodic and procedural memory, review queue |
-| `02_SCIENTIA` | Research: sources, evidence, synthesis |
-| `03_LUDUS` | Games and creative work |
-| `04_OPERA` | Projects, plans, tasks, milestones |
-| `05_ARS` | Reusable methods and playbooks |
-| `06_TUTELA` | Safety: permissions and approval rules |
-| `07_HISTORIA` | Decisions, system events, changelog, agent runs |
-| `08_VIGILIA` | Health checks and maintenance |
-| `10_AGENTES` | Notes about your AI providers and how they coordinate |
-| `90_INBOX` | Unsorted captures |
-| `11_SIGNUM` | Logo files |
-| `99_TEMPLATES` | Note templates (project, decision, research, handoff …) |
-
-The vault comes with Vestigium Universe, an Obsidian plugin that draws your notes and links as a 3D galaxy. It can also send notes between vaults.
-
-## Quick start
-
-**Requirements:** [Obsidian](https://obsidian.md), [Claude Code](https://code.claude.com) (or Claude Desktop/Cowork with folder access), Python 3.11+ for the tools.
-
-1. **Get the files.** Download this repository (Code → Download ZIP) or fork it on GitHub, and unpack it somewhere on your computer.
-2. **Install the plugin in Claude Code.**
-   ```
-   /plugin marketplace add Extinxi/vestigium
-   /plugin install vestigium@vestigium
-   ```
-   Or load it locally with `claude --plugin-dir ./plugin`. Only want part of it? Install a [skill pack](#skill-packs) instead.
-3. **Open the vault.** In Obsidian choose *Open folder as vault* and pick `VAULTS/Vestigium`. Allow community plugins so the Universe view loads.
-4. **Make it yours.** Start Claude Code in the repository root and ask it to read `VAULTS/Vestigium/README_FIRST.md`. Fill in your profile and preferences, and adjust `06_TUTELA/PERMISSIONS/Autonomy and Approval Rules.md`.
-5. **Work.** Ask for anything. A skill loads when it helps with the task; type `/vestigium:nucleus` to force the VESTIGIUM workflow.
-
-Want a separate vault for a big topic? See `VAULTS/Vestigium/00_NUCLEUS/Vault Registry.md`.
-
-## Agents and skills
-
-| Agent | Model | Job |
-| --- | --- | --- |
-| `source-scout` | Haiku | Find the files and notes a task needs |
-| `vault-librarian` | Haiku | Search, check and tidy the vault |
-| `implementation-builder` | Sonnet | Build a bounded change with acceptance checks |
-| `research-analyst` | Sonnet | Current web research and source comparison |
-| `engineering-reviewer` | Sonnet | Review code, design and tests |
-| `quality-reviewer` | Sonnet | Independent check of a deliverable where a mistake would be costly |
-| `app-operator` | Sonnet | Plan safe connections to apps and services |
-| `orchestration-planner` | Lead model | Split work into tasks with dependencies |
-| `project-operator` | Lead model | Milestones and next actions for a project |
-| `security-reviewer` | Lead model | Permissions, secrets, prompt injection, risky actions |
-| `council-reviewer` | Lead model | Compare candidate answers against criteria |
-| `cross-model-coordinator` | Lead model | Hand work between Claude and ChatGPT/Codex |
-
-**Skills:** `nucleus` (entry point), `execute`, `orchestrate`, `context`, `recall`, `remember`, `memory-maintenance`, `session-close`, `research`, `deep-research`, `verify`, `build`, `project`, `project-identity`, `prompt-audit`, `prompt-lab`, `capability-engineering`, `council-review`, `multi-ai-coordination`, `integrations`, `app-integration`, `review-vault`, `universe`.
-
-## Skill packs
-
-The same skills also come as four smaller plugins, if you only need part of it. Each pack works by itself and installs from the same marketplace:
-
-| Pack | What it does | Skills |
-| --- | --- | --- |
-| `vestigium-memory` | Long-term Obsidian memory: recall, remember, consolidate, hand off. Needs a vault. | recall, remember, memory-maintenance, review-vault, session-close, context, universe |
-| `vestigium-routing` | Cost-saving model routing: the lead plans and reviews, cheaper subagents take separate pieces that are big enough to hand out | orchestrate, execute, verify, capability-engineering |
-| `vestigium-research` | Evidence-led research, deep research and multi-model council reviews | research, deep-research, council-review, multi-ai-coordination, verify |
-| `vestigium-builder` | Software and project work, safe app and MCP integrations, prompt testing | build, project, project-identity, app-integration, integrations, prompt-audit, prompt-lab, verify |
+**Claude Code**
 
 ```
 /plugin marketplace add Extinxi/vestigium
-/plugin install vestigium-routing@vestigium
+/plugin install vestigium@vestigium
 ```
 
-Agents and skills in a pack are named after the pack, for example `/vestigium-routing:orchestrate` and `vestigium-routing:source-scout`. Every pack also carries `nucleus`, the shared core with the operating method and approval rules. Install either the full `vestigium` plugin or the packs you want, not both. The packs are generated from `plugin/` by `tools/build_packs.py`, so they always match the full plugin; see each pack's README in `packs/` for its agents.
+**Codex**
 
-## Tools and tests
-
-```bash
-cd tools
-python -m unittest discover -p "test_*.py"     # run the test suite
-python build_context.py --scope research --query "evaluation" --summary
-python check_workspace_links.py                 # find broken links in the vault
-python vault_send.py --list                     # list registered vaults
-python build_packs.py                           # rebuild the skill packs after editing plugin/
+```
+codex plugin marketplace add Extinxi/vestigium
 ```
 
-## Design principles
+Then install Vestigium from the plugin list, and look through its hooks when Codex asks whether you trust them.
 
-- If something only exists in a chat, it isn't saved. The vault is the record.
-- Context windows are finite, so agents load the smallest set of notes that answers the task.
-- VESTIGIUM adds a method and a memory to the tools, subagents and skills Claude already has. It has no model, server or database of its own.
-- Separate, larger pieces of work can go to a cheaper model. Small jobs, judgement and high-stakes work stay with the lead.
-- Instructions give the goal, the facts and the real limits. The model chooses the method.
-- Work is checked against the real output before anyone calls it done.
-- The approval rules are a note you can open and edit, so you decide what the agents may do.
+Start a new session and say "make me a vault", or "use my notes in ..." and the folder you have.
 
-## Limitations
+## What is in it
 
-- VESTIGIUM is a method and a set of instructions. How well it works depends on the Claude host and models you use.
-- Vault access depends on your host: Claude Code and Cowork can read a local folder; ordinary claude.ai chat cannot.
-- The retrieval tools are simple keyword ranking, meant for small and medium vaults. The included smoke test is a sanity check, not a benchmark.
-- It is not an official Anthropic or Obsidian product.
+**Eight skills.** They load when they are needed. `start` makes or connects a vault, `remember`, `recall`, `today` and `tidy` work with the notes, `work` divides large tasks, `research` weighs sources, and `check` looks at the result.
 
-## Status and updates
+**Four helpers.** `scout` (Haiku) finds and reads, `researcher` (Sonnet) uses the web, `builder` (Sonnet) makes one bounded thing, and `reviewer` (the model you chose) looks for faults in what others made. Codex has helpers of its own, so there only the skills are used.
 
-VESTIGIUM 1.x is complete and stable. Everything described above is included, validated and tested. Improvements come as new versions, listed in the [CHANGELOG](CHANGELOG.md) and the [Releases](https://github.com/Extinxi/vestigium/releases) page. To update an installed plugin, run `claude plugin marketplace update vestigium` and then `claude plugin update vestigium@vestigium` in a terminal, and restart Claude Code.
+**One program**, [`vestigium.py`](plugin/scripts/vestigium.py), with nothing to install beside it. The skills use it, and you can too:
+
+```
+python vestigium.py find boat engine
+python vestigium.py show "Projects/Boat.md"
+python vestigium.py today
+python vestigium.py check
+```
+
+**A galaxy of your notes**, if you want it. "Make me a vault with the universe" adds a plugin for Obsidian where each note is a star.
+
+<p align="center"><img src="docs/assets/universe-galaxy-view.jpg" alt="The notes of a vault as a galaxy of stars" width="720"></p>
+
+## The guard
+
+Before Claude Code runs a command, or opens or changes a file, the program looks at it:
+
+- **Stopped:** opening files that hold keys and passwords, opening your private notes, and writing a password or key into the vault.
+- **Asks you first:** deleting whole folders, throwing away unsaved work in Git, force pushes, and making something public.
+
+A note is private when it lies in the folder `Private` or has `private: true` at the top. Private notes are left out of every search, and you are told that they were.
+
+It looks for known patterns. It can't see what a script does once it runs, so it is a seat belt and not a locked room. Keep Claude Code's own permissions on, and see [SECURITY.md](SECURITY.md).
+
+## How well does it work?
+
+- The program has its own tests, which run on Windows, macOS and Linux for each change.
+- Six requests in the real Claude Code (2.1.358, Sonnet, 27 December 2026) with invented notes: finding a decision that replaced an older plan, a question the notes couldn't answer, saving two facts, an overview of the day, a deletion and a private note. All six went right, and the deletion and the private note were stopped.
+- The rule for when to use helpers follows [a study of multi-agent systems](https://arxiv.org/abs/2512.08296), which found them much better on work with separate parts and worse on work where each step needs the one before.
+
+**Not tried:** the plugin in Codex itself, and vaults with many thousands of notes. The search compares words, so it doesn't know that two different words mean the same. The skills tell the AI to try other words.
+
+## From version 1
+
+Version 2 is new from the ground up: eight skills in place of 23, four helpers in place of twelve, and no skill packs. If you had a pack, remove it and install `vestigium`. Your vault still works: say "use my notes in ..." and its folder. Everything from version 1, with its large vault template, is in [version 1.2.0](https://github.com/Extinxi/vestigium/releases/tag/v1.2.0). The [changelog](CHANGELOG.md) has the details.
+
+To update later: `claude plugin marketplace update vestigium`, then `claude plugin update vestigium@vestigium`, and start a new session.
 
 ## License
 
-VESTIGIUM is source-available, not open source. You may use it for free, change it and fill it with your own content. You may **not** re-upload it elsewhere, sell it or present it as your own work. Forking on GitHub is allowed. Your own notes and vaults are yours. The full terms are in [LICENSE.md](LICENSE.md).
+Free to use, change and fill with your own notes. Not to be sold, uploaded elsewhere or shown as your own work. The terms are in [LICENSE.md](LICENSE.md), and credits in [CREDITS.md](CREDITS.md).
 
-Third-party credits and trademarks are in [CREDITS.md](CREDITS.md).
-
-## Author
-
-Designed and built by **Extinxi**.
-
-Contact: extinxi@proton.me
+Made by **Extinxi** · extinxi@proton.me

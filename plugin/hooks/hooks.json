@@ -1,0 +1,30 @@
+{
+  "description": "Vestigium: shows today's projects and tasks at the start, and stops secrets, private notes and deleting for good.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vestigium.py\" hook start 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/scripts/vestigium.py\" hook start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Read|Write|Edit|NotebookEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/vestigium.py\" hook guard 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/scripts/vestigium.py\" hook guard",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}

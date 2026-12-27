@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.0 (2026-12-27)
+
+New from the ground up, with what was learned from building [Corvigilium](https://github.com/Extinxi/corvigilium-open): fewer parts, and rules in code where a model could forget them.
+
+New:
+
+- It makes its own vault. No folder to download first, and it can use notes you have already without changing them.
+- A program, `vestigium.py`, that searches the notes, saves facts with date and source, shows the day and finds what is out of order. It uses only Python's own library and is tested on Windows, macOS and Linux.
+- A guard that looks at commands and files before Claude Code uses them. It stops secrets and private notes, and asks before deleting for good or making something public.
+- A short overview of your projects and tasks when a session starts.
+- Private notes, left out of every search, and you are told that they were.
+- It can be installed in Codex too. That is not tried yet.
+
+Changed:
+
+- Eight skills in place of 23, and four helpers in place of twelve. The old ones overlapped, and long lists of rules cost tokens in every session.
+- One table decides when helpers are used, from what a study measured: for parts that don't need each other, never for easy work or step-by-step work.
+- `check` goes through each claim in the answer: "done", "saved" and "tested" need something that was seen.
+- The galaxy view for Obsidian is optional and is added when you ask for it.
+
+Gone: the four skill packs, the large vault template with Latin folder names, and the tools for context packs and review scores. They are in version 1.2.0. An old vault still works with version 2.
+
 ## 1.2.0 (2026-12-22)
 
 Instructions updated for current Claude models. They already delegate and check their own work, so rules written to push older models can add cost without better results.

@@ -1,33 +1,22 @@
 {
   "name": "vestigium",
-  "displayName": "VESTIGIUM",
-  "version": "1.2.0",
-  "description": "Turns Claude into a lead agent with long-term Obsidian memory: cost-saving model routing to cheaper subagents, 12 specialist agents, 23 skills for research, memory, planning and verification, and safe approval rules.",
+  "displayName": "Vestigium",
+  "version": "2.0.0",
+  "description": "A second brain for Claude and Codex: a vault of plain notes it makes itself, answers from your own notes, helpers on cheaper models, and a guard in code. The small, early version of Corvigilium.",
   "author": {
     "name": "Extinxi"
   },
+  "homepage": "https://github.com/Extinxi/vestigium",
+  "repository": "https://github.com/Extinxi/vestigium",
   "keywords": [
-    "agent-workflows",
-    "app-integration",
-    "context-engineering",
-    "knowledge",
-    "local-apps",
-    "mcp",
     "memory",
-    "multi-ai",
+    "second-brain",
     "obsidian",
-    "orchestration",
-    "parallel-agents",
-    "projects",
-    "prompt-audit",
-    "prompt-testing",
-    "research",
-    "task-decomposition",
-    "verification",
-    "workflow",
-    "project-identity",
+    "notes",
+    "agents",
     "model-routing",
-    "subagents",
-    "cost-saving"
+    "research",
+    "verification",
+    "guard"
   ]
 }

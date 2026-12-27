@@ -1,0 +1,260 @@
+.vestigium-universe {
+  --vu-ink: #000000;
+  --vu-line: rgba(154, 187, 219, .22);
+  --vu-text: #e9edf4;
+  --vu-muted: #9baac0;
+  --vu-gold: #ffc078;
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  background: #000000;
+  color: var(--vu-text);
+  font: 13px var(--font-interface, sans-serif);
+  container-type: inline-size;
+}
+.vestigium-universe .vu-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.vestigium-universe .vu-canvas:active { cursor: grabbing; }
+.vestigium-universe .vu-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px 22px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .96), rgba(0, 0, 0, .72) 70%, transparent);
+  pointer-events: none;
+}
+.vestigium-universe .vu-brand, .vestigium-universe .vu-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: auto;
+}
+.vestigium-universe .vu-brand strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: .18em;
+  line-height: 1.15;
+}
+.vestigium-universe .vu-mark {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  color: var(--vu-gold);
+}
+.vestigium-universe .vu-mark svg { display: block; width: 100%; height: 100%; }
+.vestigium-universe .vu-mark svg.svg-icon:not(.vestigium-mark) { width: 84%; height: 84%; stroke-width: 1.75; }
+.vestigium-universe .vu-brand > div:last-child { display: flex; flex-direction: column; justify-content: center; }
+.vestigium-universe .vu-eyebrow {
+  color: var(--vu-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.vestigium-universe .vu-tools { flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.vestigium-universe button, .vestigium-universe select, .vestigium-universe input {
+  background: rgba(18, 26, 40, .92);
+  color: var(--vu-text);
+  border: 1px solid var(--vu-line);
+  border-radius: 7px;
+  box-shadow: none;
+  font-family: inherit;
+}
+.vestigium-universe button { padding: 5px 9px; height: auto; cursor: pointer; font-size: 11px; }
+.vestigium-universe button:hover, .vestigium-universe select:hover {
+  background: #233044;
+  border-color: rgba(154, 187, 219, .5);
+}
+.vestigium-universe button:focus-visible, .vestigium-universe input:focus-visible,
+.vestigium-universe select:focus-visible, .vestigium-universe canvas:focus-visible {
+  outline: 2px solid var(--vu-gold);
+  outline-offset: 2px;
+}
+.vestigium-universe .vu-search {
+  position: absolute;
+  top: 76px;
+  left: 16px;
+  z-index: 3;
+  width: min(235px, 60%);
+}
+.vestigium-universe .vu-search input {
+  width: 100%;
+  height: 32px;
+  padding: 5px 10px;
+  font-size: 12px;
+  background: rgba(10, 16, 27, .86);
+  backdrop-filter: blur(10px);
+}
+.vestigium-universe .vu-results:not(:empty) {
+  display: grid;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 6px;
+  max-height: 38vh;
+  overflow: auto;
+  border: 1px solid var(--vu-line);
+  border-radius: 9px;
+  background: #0e1623;
+}
+.vestigium-universe .vu-results button {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.vestigium-universe .vu-results .vu-eyebrow { letter-spacing: 0; text-transform: none; }
+.vestigium-universe .vu-no-results { padding: 5px; color: var(--vu-muted); }
+.vestigium-universe .vu-panel {
+  position: absolute;
+  right: 16px;
+  top: 76px;
+  width: min(208px, 36%);
+  max-height: 43%;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--vu-line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .84);
+  backdrop-filter: blur(14px);
+}
+.vestigium-universe .vu-panel.is-selected { top: auto; bottom: 107px; }
+.vestigium-universe .vu-panel.is-hidden { display: none; }
+.vestigium-universe .vu-panel h3 {
+  color: var(--vu-text);
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.vestigium-universe .vu-panel p {
+  color: var(--vu-muted);
+  font-size: 11px;
+  margin: 5px 0 9px;
+  overflow-wrap: anywhere;
+}
+.vestigium-universe .vu-key, .vestigium-universe .vu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vestigium-universe .vu-key button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border-color: transparent;
+  padding: 3px 4px;
+}
+.vestigium-universe .vu-key button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--realm-color);
+  box-shadow: 0 0 8px var(--realm-color);
+}
+.vestigium-universe .vu-nav {
+  position: absolute;
+  bottom: 25px;
+  left: 16px;
+  right: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--vu-line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(14px);
+}
+.vestigium-universe .vu-tabs, .vestigium-universe .vu-sections {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.vestigium-universe .vu-tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; }
+.vestigium-universe .vu-tabs button, .vestigium-universe .vu-sections button {
+  flex: 0 0 auto;
+  background: transparent;
+  border-color: transparent;
+  color: var(--vu-muted);
+}
+.vestigium-universe .vu-tabs button.is-active, .vestigium-universe .vu-sections button.is-active {
+  background: rgba(var(--vu-accent-rgb, 255, 192, 120), .12);
+  border-color: rgba(var(--vu-accent-rgb, 255, 192, 120), .38);
+  color: var(--vu-gold);
+}
+.vestigium-universe .vu-region-tab::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  border-radius: 50%;
+  background: var(--realm-color);
+  box-shadow: 0 0 6px var(--realm-color);
+}
+.vestigium-universe .vu-tabs select { font-size: 11px; height: 25px; padding: 2px 6px; }
+.vestigium-universe .vu-sections:not(:empty) {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 96px;
+  padding: 5px;
+  border: 1px solid var(--vu-line);
+  border-radius: 9px;
+  background: rgba(9, 15, 25, .9);
+}
+.vestigium-universe .vu-legend {
+  position: absolute;
+  bottom: 5px;
+  left: 17px;
+  color: var(--vu-muted);
+  font-size: 9px;
+  letter-spacing: .02em;
+  pointer-events: none;
+}
+@container (max-width: 720px) {
+  .vestigium-universe .vu-header { align-items: center; padding: 10px 10px 16px; }
+  .vestigium-universe .vu-brand strong { font-size: 13px; }
+  .vestigium-universe .vu-mark { width: 29px; height: 29px; font-size: 20px; }
+  .vestigium-universe .vu-tools { gap: 3px; }
+  .vestigium-universe .vu-tools button { font-size: 10px; padding: 4px 5px; }
+  .vestigium-universe .vu-search { top: 66px; left: 10px; }
+  .vestigium-universe .vu-panel { right: 10px; top: 66px; width: min(165px, 42%); padding: 8px; }
+  .vestigium-universe .vu-panel.is-selected { top: auto; bottom: 100px; }
+  .vestigium-universe .vu-nav, .vestigium-universe .vu-sections:not(:empty) { left: 10px; right: 10px; }
+  .vestigium-universe .vu-legend { left: 10px; font-size: 8px; }
+}
+@container (max-width: 470px) {
+  .vestigium-universe .vu-header { flex-direction: column; gap: 6px; }
+  .vestigium-universe .vu-tools { justify-content: flex-start; }
+  .vestigium-universe .vu-search { top: 90px; }
+  .vestigium-universe .vu-panel:not(.is-selected) { top: 130px; }
+  .vestigium-universe .vu-panel { max-height: 27%; }
+}
+
+.core-vestigium { --vestigium-core-color: #FFC070; }
+.core-topic { --vestigium-core-color: #67E1CD; }
+.core-ai { --vestigium-core-color: #99A6FF; }
+.core-vestigium.markdown-rendered h1, .core-topic.markdown-rendered h1, .core-ai.markdown-rendered h1,
+.core-vestigium .inline-title, .core-topic .inline-title, .core-ai .inline-title { color: var(--vestigium-core-color); }
+
+.vestigium-universe .vu-vaults { margin-bottom: 8px; }

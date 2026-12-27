@@ -1,0 +1,15 @@
+{
+  "name": "vestigium",
+  "version": "2.0.0",
+  "description": "A second brain for Claude and Codex: a vault of plain notes it makes itself, answers from your own notes, helpers on cheaper models, and a guard in code. The small, early version of Corvigilium.",
+  "author": {
+    "name": "Extinxi"
+  },
+  "homepage": "https://github.com/Extinxi/vestigium",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vestigium",
+    "shortDescription": "A second brain in plain notes",
+    "category": "Productivity"
+  }
+}

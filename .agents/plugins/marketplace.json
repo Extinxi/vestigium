@@ -1,0 +1,20 @@
+{
+  "name": "vestigium",
+  "interface": {
+    "displayName": "Vestigium"
+  },
+  "plugins": [
+    {
+      "name": "vestigium",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
